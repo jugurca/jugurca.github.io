@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flagopia – Gizlilik Politikası / Privacy Policy</title>
+<meta name="description" content="Flagopia (com.flagopia.game) gizlilik politikası / privacy policy. Türkçe ve English.">
+<meta name="color-scheme" content="light dark">
+<style>
+:root {
+	--bg: #f6f4ff; --card: #ffffff; --text: #1f1a3d; --muted: #5b5680; --accent: #6a4cff;
+	--line: #e3defa; --note-bg: #fff6e0; --note-line: #f2c46b; --ok-bg: #e6fbf2; --ok-line: #5fd3a2;
+	--on-accent: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+	:root {
+		--bg: #120c33; --card: #1d1650; --text: #f1eeff; --muted: #b7b0e0; --accent: #a58fff;
+		--line: #322a73; --note-bg: #3a2c12; --note-line: #a47a26; --ok-bg: #0f3a2b; --ok-line: #2e9c70;
+		--on-accent: #120c33;
+	}
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+	margin: 0; background: var(--bg); color: var(--text);
+	font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+main { max-width: 780px; margin: 0 auto; padding: 16px 16px 48px; }
+header.top {
+	display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+	padding: 8px 0 16px; border-bottom: 1px solid var(--line); margin-bottom: 8px;
+}
+.brand { font-weight: 800; font-size: 1.25rem; letter-spacing: .2px; }
+.brand span { color: var(--accent); }
+nav.lang a {
+	display: inline-block; padding: 8px 16px; margin-left: 4px; border-radius: 999px;
+	border: 2px solid var(--accent); color: var(--accent); text-decoration: none; font-weight: 700;
+}
+nav.lang a[aria-current="true"] { background: var(--accent); color: var(--on-accent); }
+a { color: var(--accent); }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+h1 { font-size: 1.75rem; line-height: 1.25; margin: 24px 0 4px; }
+h2 { font-size: 1.2rem; margin: 32px 0 8px; padding-top: 4px; }
+h3 { font-size: 1.02rem; margin: 18px 0 4px; }
+p, li { max-width: 70ch; }
+ul { padding-left: 1.3em; }
+li { margin: 4px 0; }
+.meta { color: var(--muted); margin: 0 0 16px; }
+.box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 4px 20px; margin: 16px 0; }
+.summary { background: var(--ok-bg); border-color: var(--ok-line); }
+.note { background: var(--note-bg); border-color: var(--note-line); }
+.tag {
+	display: inline-block; font-size: .78rem; font-weight: 700; padding: 1px 10px; border-radius: 999px;
+	border: 1px solid var(--note-line); background: var(--note-bg); vertical-align: middle; margin-left: 6px;
+}
+table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.table-wrap { overflow-x: auto; }
+.ph { font-weight: 700; background: var(--note-bg); border: 1px dashed var(--note-line); border-radius: 6px; padding: 0 6px; white-space: nowrap; }
+h2, h3 { overflow-wrap: anywhere; }
+td code { overflow-wrap: anywhere; }
+footer { color: var(--muted); font-size: .9rem; margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px; }
+/* Language switching. Without JS both versions are shown one after the other; the anchor
+   links jump between them and :target hides the other one where :has() is supported. With JS
+   the script decides alone (history.replaceState does not update :target, so the :target rule
+   must not apply then or it could hide the section the script just showed). */
+html:not(.js) body:has(#en:target) #tr, html:not(.js) body:has(#tr:target) #en { display: none; }
+html.js section.lang { display: none; }
+html.js section.lang.active { display: block; }
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+	<div class="brand">Flag<span>opia</span></div>
+	<nav class="lang" aria-label="Dil / Language">
+		<a href="#tr" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a>
+		<a href="#en" hreflang="en" lang="en" data-lang="en">English</a>
+	</nav>
+</header>
+
+<!-- ============================== TÜRKÇE ============================== -->
+<section class="lang" id="tr" lang="tr">
+<h1>Flagopia Gizlilik Politikası</h1>
+<p class="meta">Yürürlük tarihi: 22 Kasım 2026 · Uygulama: Flagopia (Android paket adı <code>com.flagopia.game</code>)</p>
+
+<div class="box summary">
+<h2>Çocuklar ve ebeveynler için kısaca</h2>
+<ul>
+	<li><strong>Hesap yok, giriş yok.</strong> Adını, e-postanı, telefon numaranı, fotoğraflarını, rehberini ya da konumunu hiç istemeyiz.</li>
+	<li><strong>Oyun bir kez yaşını sorar.</strong> Yanıt yalnızca telefonda kalır; bize de başkasına da gönderilmez.</li>
+	<li><strong>Oyunda Google reklamları var.</strong> 16 yaşından küçüksen (ya da yaşın bilinmiyorsa) yalnızca çocuklara uygun, kişiselleştirilmemiş reklam görürsün. Reklamlar oyunun ortasında kendiliğinden çıkmaz; oyun sırasında yalnızca sen bir joker ya da devam hakkı için izlemeyi seçersen reklam görünür.</li>
+	<li><strong>Çevrimiçi özellikler:</strong> telefonun rastgele bir numara üretir. Bu numarayla haftalık Dünya Kupası sıralamasında oyunun ürettiği bir takma adla görünürsün, ilerlemenin bir yedeği sunucumuzda tutulur ve basit sayımlar yapılır. Bu numara kim olduğunu söylemez.</li>
+	<li><strong>Kontrol sende:</strong> <em>Ayarlar → Çevrimiçi özellikler</em> hepsini kapatır; <em>Ayarlar → Çevrimiçi verilerimi sil</em> sunucudaki verilerini siler.</li>
+	<li><strong>Hatırlatmalar</strong> yalnızca sen “Evet” dersen gelir ve telefonun içinde hazırlanır; bunun için hiçbir bilgi telefondan çıkmaz.</li>
+	<li><strong>Ebeveynler:</strong> sorularınız için <a href="mailto:ugurca.digital@gmail.com">ugurca.digital@gmail.com</a> adresine yazabilirsiniz. Ayrıntılar aşağıda.</li>
+</ul>
+</div>
+
+<h2>1. Sorumlu kim?</h2>
+<p>Flagopia, her yaştan oyuncu için hazırlanmış Türkçe/İngilizce bir bayrak bilgi yarışmasıdır. Bu politikada “biz”, oyunun geliştiricisi ve veri sorumlusu olan İbrahim Ugurca anlamına gelir.</p>
+<p>İletişim: <a href="mailto:ugurca.digital@gmail.com">ugurca.digital@gmail.com</a></p>
+<p>Reklamlarla ilgili verilerde Google, kendi gizlilik politikasına göre ayrıca kendi adına karar verir (bkz. bölüm 4).</p>
+
+<h2>2. Bir bakışta</h2>
+<div class="table-wrap"><table>
+	<tr><th scope="col">Ne?</th><th scope="col">Nerede durur?</th><th scope="col">Neden?</th></tr>
+	<tr><td>Ayarlar ve oyun ilerlemesi</td><td>Telefonda; çevrimiçi özellikler açıkken bir yedeği sunucumuzda</td><td>Oyunun çalışması, yeni telefona taşıma</td></tr>
+	<tr><td>Yaş sorusunun yanıtı</td><td>Yalnızca telefonda</td><td>Çocuklara uygun reklam ayarı</td></tr>
+	<tr><td>Rastgele çevrimiçi kimlik</td><td>Telefonda ve sunucumuzda</td><td>Sıralama, yedek ve sayımların doğru cihaza ait olması</td></tr>
+	<tr><td>Dünya Kupası puanı, oyunun ürettiği takma ad, bayrak</td><td>Sunucumuzda; sıralamada diğer oyunculara görünür</td><td>Haftalık sıralama</td></tr>
+	<tr><td>Basit sayımlar (hangi oyun kaç kez oynandı gibi)</td><td>Sunucumuzda, günlük toplamlar olarak, kimlik olmadan</td><td>Oyunu iyileştirmek</td></tr>
+	<tr><td>Hata kayıtları</td><td>Telefonda; çevrimiçi özellikler açıkken sunucumuzda, kimlik olmadan</td><td>Hataları düzeltmek</td></tr>
+	<tr><td>Reklam verileri (ör. IP adresi, reklam kimliği)</td><td>Google’da; biz görmeyiz</td><td>Reklam göstermek</td></tr>
+	<tr><td>Hatırlatma zamanları</td><td>Yalnızca telefonda</td><td>İstersen hatırlatma göstermek</td></tr>
+</table></div>
+
+<h2>3. Telefonunda saklananlar</h2>
+<p>Aşağıdakiler, uygulamanın telefondaki kendine ait klasöründe durur. Başka uygulamalar buraya erişemez.</p>
+<ul>
+	<li><strong>Ayarlar:</strong> dil, müzik, ses efektleri, titreşim, çevrimiçi özellikler anahtarı, hatırlatma tercihin.</li>
+	<li><strong>Oyun ilerlemesi:</strong> altınlar, deneyim puanı, en iyi puanlar, oynanan oyun sayıları, son seçtiğin oyun seçenekleri, bayrak bazında doğru/yanlış sayıları, günlük seri, başarımlar, görevler, Dünya Turu yıldızları, mağaza eşyaları, jokerler ve benzeri oyun durumu.</li>
+	<li><strong>Yaş yanıtı:</strong> oyun ilk açılışta “Kaç yaşındasın?” diye sorar. Yazdığın yaştan hesaplanan doğum yılı yalnızca telefonda saklanır. Hiçbir yere gönderilmez: sunucumuza da, buluttaki yedeğe de, Google’a da gitmez. Google’ın reklam sistemine yalnızca “çocuk ayarları açık / kapalı” bilgisi verilir (bkz. bölüm 4). Yanıt oyunun içinden değiştirilemez.</li>
+	<li><strong>Yerel oyuncu numarası:</strong> oyunun yalnızca telefonda kullandığı rastgele bir numara. Telefondan hiç çıkmaz.</li>
+	<li><strong>Çevrimiçi kimlik</strong> (yalnızca çevrimiçi özellikler açıkken oluşur): rastgele bir kimlik ve rastgele bir gizli anahtar; ayrıca gönderilmeyi bekleyen puan ve sayımlar (bkz. bölüm 5).</li>
+	<li><strong>Hata kayıtları:</strong> oyunda bir hata olursa küçük bir teknik not tutulur: hatanın türü, mesajı, kod içindeki yeri ve çağrı zinciri, o sırada açık olan ekran, uygulama ve oyun motoru sürümü, işletim sistemi ve sürümü, cihaz modeli, dil/bölge ayarı, oturum numarası ve zamanı. Telefondaki bu dosyada model ve dil/bölge ayarı bulunur; bize gönderilen kısım daha azdır (bkz. bölüm 5.5).</li>
+	<li><strong>Hatırlatmalar:</strong> sıradaki en fazla üç hatırlatmanın metni ve saati; ayrıca genelde günün hangi saatinde oynadığını gösteren küçük bir sayım (hatırlatma saatini seçmek için). Bunlar telefondan çıkmaz (bkz. bölüm 6).</li>
+	<li><strong>Taşıma öncesi kopya:</strong> “Yeni telefona taşı” ile bu telefona başka bir ilerleme yüklenirse, eski ilerlemenin bir kopyası güvenlik için telefonda kalır.</li>
+	<li><strong>Google’ın reklam sistemi</strong> de telefonda kendi verilerini tutar (ör. yetişkinlerin izin formundaki seçimi). Bunları Google yönetir.</li>
+</ul>
+<p><em>Ayarlar → İlerlemeyi sıfırla</em> oyun ilerlemesini siler; ayarlar, yaş yanıtı, hatırlatma tercihi ve çevrimiçi kimlik kalır (buluttaki yedek de sıfırlanmış ilerlemeyle güncellenir). Uygulamayı kaldırmak ya da telefon ayarlarından uygulama verilerini temizlemek telefondaki her şeyi siler.</p>
+
+<h2>4. Reklamlar (Google AdMob)</h2>
+<p>Flagopia ücretsizdir ve Google AdMob reklamları gösterir. Bunun için oyunda Google’ın Mobil Reklamlar yazılımı (SDK) ve Google’ın izin aracı (UMP) bulunur. İki tür reklam vardır: ödül karşılığında <strong>kendi isteğinle</strong> izlediğin reklamlar ve <strong>oyunların arasında</strong> çıkan reklamlar. Oyunun ortasında kendiliğinden reklam çıkmaz; oyun sırasında yalnızca sen bir joker ya da devam hakkı için izlemeyi seçersen ödüllü reklam açılır. Oyunda gerçek parayla satın alınan hiçbir şey yoktur.</p>
+<h3>4.1 Önce yaş, sonra reklam</h3>
+<p>Oyun, yaş sorusu yanıtlanmadan reklam sistemini başlatmaz ve hiçbir reklam istemez.</p>
+<h3>4.2 Çocuklar (16 yaşından küçükler ve yaşı bilinmeyenler)</h3>
+<p>Bir oyuncuyu, 16 yaşını doldurduğu kesin değilse çocuk sayarız. Bu kural her ülkede aynıdır. Çocuklar için her reklam isteğinde Google’a şunlar bildirilir:</p>
+<ul>
+	<li>“çocuklara yönelik işlem” ve “rıza yaşının altında” etiketleri,</li>
+	<li>yalnızca genel izleyiciye uygun (G dereceli) reklam,</li>
+	<li>yalnızca kişiselleştirilmemiş reklam.</li>
+</ul>
+<p>Çocuklara izin formu gösterilmez ve onlar için Google’ın izin aracı hiç çağrılmaz. Google, bu etiketlerle reklam kimliğinin gönderilmediğini ve kişiselleştirilmiş reklam ile yeniden pazarlamanın kapatıldığını <a href="https://developers.google.com/admob/android/targeting" rel="noopener">kendi belgelerinde</a> belirtir. Google’ın yazılımının içini biz göremeyiz; bu konuda Google’ın açıklamasına güveniriz.</p>
+<h3>4.3 16 yaş ve üzeri</h3>
+<ul>
+	<li>En fazla “ebeveyn rehberliği” (PG) dereceli reklamlar gösterilir.</li>
+	<li>Google <strong>kişiselleştirilmiş reklamı</strong> yalnızca sen Google’ın izin formunda kabul edersen gösterebilir; o zaman reklam kimliği gibi cihaz bilgilerini kullanır.</li>
+	<li>Yasanın gerektirdiği ülkelerde (örneğin Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre) Google’ın izin formu önce sana sorar. Formun gerekip gerekmediğine Google’ın aracı karar verir. Form gösterildiyse seçimini <em>Ayarlar → Gizlilik seçenekleri</em> ile değiştirebilirsin (bu düğme yalnızca Google’ın aracı gerekli dediğinde görünür).</li>
+	<li>Formun gösterilmediği ülkelerde (bugün Türkiye dahil) sana soru sorulmamış olur; bu yüzden oyun Google’dan <strong>kişiselleştirilmemiş reklam</strong> ister. Ayrıca telefonunun ayarlarından reklam kimliğini silebilirsin: <em>Ayarlar → Google → (Tüm hizmetler →) Reklamlar → Reklam kimliğini sil</em>, ya da <a href="https://myadcenter.google.com/" rel="noopener">Reklam Merkezim</a>.</li>
+</ul>
+<h3>4.4 Google hangi verileri alır?</h3>
+<p>Reklam verileri telefondan doğrudan Google’a gider; biz bu verileri görmeyiz ve saklamayız. Google’ın <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure" rel="noopener">kendi açıklamasına</a> göre reklam yazılımı şunları kendiliğinden toplar: IP adresi (yaklaşık konumu tahmin etmek için kullanılabilir), uygulama içi etkileşimler (ör. uygulamanın açılması, reklama dokunma, video izleme), tanılama bilgileri (ör. performans verileri) ve cihaz kimlikleri (Android reklam kimliği, uygulama grubu kimliği). Google bunları reklam, analiz ve dolandırıcılığı önleme amacıyla kullandığını belirtir. Oyun Google’a ad, yaş ya da doğum yılı göndermez.</p>
+<p>Ayrıntılar için: <a href="https://policies.google.com/technologies/partner-sites?hl=tr" rel="noopener">Google, hizmetlerini kullanan uygulamalardan gelen bilgileri nasıl kullanır?</a> · <a href="https://policies.google.com/privacy?hl=tr" rel="noopener">Google Gizlilik Politikası</a> · <a href="https://support.google.com/admob/answer/6223431?hl=tr" rel="noopener">AdMob ve Google Play Aileler politikası</a></p>
+
+<h2>5. Çevrimiçi özellikler (sunucumuz: Supabase)</h2>
+<p>Çevrimiçi özellikler ilk kurulumda <strong>açıktır</strong> ve her oyuncu için aynı şekilde çalışır. <em>Ayarlar → Çevrimiçi özellikler</em> ile istediğin zaman kapatabilirsin; kapalıyken oyun sunucumuza hiçbir şey göndermez (tek istisna: “Çevrimiçi verilerimi sil”e basarsan silme isteği gider) ve internetsiz de oynanır. Sunucumuz, bizim adımıza çalışan Supabase firmasının altyapısındadır (bkz. bölüm 9). Bağlantıların hepsi şifrelidir (HTTPS).</p>
+<h3>5.1 Rastgele kimlik</h3>
+<p>Hesap yoktur. Telefonun rastgele bir kimlik ve rastgele bir gizli anahtar üretir. Bunlar adından, telefonundan ya da reklam kimliğinden türetilmez. Sunucuda bu kimlikle birlikte şunlar durur: gizli anahtarın yalnızca özeti (hash), kimliğin oluşturulduğu an, ilk ve son görüldüğü gün, uygulama sürümü, platform (Android) ve oyunun dili (Türkçe / İngilizce); ayrıca hileye karşı son kabul edilen Dünya Kupası koşusunun işareti ve zamanı, ve bir cihazın bütün sonuçlarını sıralama yerine incelemeye ayırmamızı sağlayan bir işaret.</p>
+<h3>5.2 Dünya Kupası sıralaması</h3>
+<p>Dünya Kupası oynadığında, o haftaki en iyi sonucunu geçen her koşu sunucuya gönderilir; sunucu sıralamada her oyuncu için haftanın yalnızca en iyisini tutar. Gönderilenler: puan, ulaşılan aşama, yenilen patron sayısı, oyunun senin için ürettiği takma ad, seçtiğin bayrak (ülke kodu), unvan ve çerçeve; ayrıca puanın sunucuda yeniden hesaplanabilmesi için koşunun cevap kaydı (hangi soruda hangi seçeneği kaç saniyede işaretlediğin gibi sayılar). Sunucu, sonucun yanına ulaştığı zamanı ve uygulama sürümünü de yazar. Telefonunun saat dilimi farkı, haftayı doğru belirlemek için gönderilir ama saklanmaz.</p>
+<ul>
+	<li><strong>Diğer oyuncuların gördüğü:</strong> sıran, puanın, aşaman, yendiğin patron sayısı, takma adın, bayrağın, unvanın ve çerçeven. Başka hiçbir şey görünmez.</li>
+	<li><strong>Takma adlar</strong> oyunun hazır kelime listelerinden ve bir sayıdan üretilir. Kimse kendi takma adını yazamaz; oyunda sohbet ya da mesajlaşma yoktur.</li>
+	<li>Sunucu şüpheli gördüğü sonuçları (ör. insan için fazla hızlı cevaplar) sıralamaya koymadan, takma ad, bayrak, unvan, çerçeve ve cevap kaydıyla birlikte inceleme için ayırır. Bu ayırma kendiliğinden yapılır; haksız olduğunu düşünürsen bize yazabilirsin.</li>
+</ul>
+<h3>5.3 Bulut yedeği ve “Yeni telefona taşı”</h3>
+<p>İlerlemen değiştikçe oyun bütün ilerlemenin ve ayarlarının (dil, müzik, ses efektleri, titreşim, çevrimiçi özellikler anahtarı) bir kopyasını sunucuya yükler. Her oyuncu için tek bir yedek tutulur; yenisi eskisinin yerini alır. Yedeğin yanında kaydedildiği zaman, boyutu ve uygulama sürümü durur. Yedekte <strong>bulunmayanlar:</strong> yaş yanıtı / doğum yılı, çevrimiçi kimlik ve gizli anahtar, yerel oyuncu numarası, hatırlatma tercihin.</p>
+<p><em>Ayarlar → Yeni telefona taşı</em> eski telefonda on iki haneli, on dakika geçerli, tek kullanımlık bir kod gösterir. Kodu yeni telefona yazınca ilerlemen oraya iner. E-posta gerekmez. Sunucuda kodun yalnızca özeti saklanır. Taşımadan sonra eski telefondaki çevrimiçi kimlik geçersiz olur.</p>
+<h3>5.4 Basit sayımlar</h3>
+<p>Oyunu iyileştirmek için şunları sayarız: oyunun açılması, hangi oyun türünün kaç kez ve toplam kaç saniye oynandığı, uygulamadan hangi ekranda çıkıldığı, ulaşılan seviyeler, geçilen Dünya Turu bölümleri, sonuna kadar izlenen ödüllü reklamlar ve gösterilen ara reklamlar, Dünya Kupası koşuları ve telefon taşımaları. Bunlar sabit listelerden seçilen adlardır; serbest metin yoktur.</p>
+<p>Sayımlar sunucuda <strong>günlük toplamlar</strong> olarak saklanır; toplamların içinde oyuncu kimliği yoktur. Rastgele kimlik yalnızca isteğin geçerli bir cihazdan geldiğini doğrulamak ve “bu cihaz bugün sayıldı mı, ilk kez kaç gün önce görüldü” bilgisini tutmak için kullanılır (oyuncuların kaç gün sonra geri geldiğini görmek için). Reklam kimliği, cihaz modeli, konum ve yaş hiçbir sayımda yer almaz.</p>
+<h3>5.5 Hata raporları</h3>
+<p>Çevrimiçi özellikler açıkken, bölüm 3’teki hata kayıtlarından şu kısım bize gönderilir: hatanın türü, hata mesajı, kod içindeki yeri ve çağrı zinciri, o sırada açık olan ekran, uygulama ve oyun motoru sürümü, işletim sistemi ve sürümü, cihazın <strong>markası</strong> (tam modeli değil). Dil/bölge ayarı, oturum numarası ve zaman bilgisi gönderilmez. Sunucu aynı hatayı tek satırda toplar ve kaç kez bildirildiğini sayar; bu satırlarda oyuncu kimliği bulunmaz.</p>
+<h3>5.6 Uzaktan ayarlar</h3>
+<p>Oyun, sunucudan küçük bir ayar listesi alır (ör. bakım mesajı, en düşük desteklenen sürüm, bir özelliğin açık ya da kapalı olması). Bu ayarlar herkes için aynıdır.</p>
+<h3>5.7 Bağlantının teknik verileri</h3>
+<p>Her internet bağlantısında olduğu gibi, istek sunucuya ulaşırken altyapı sağlayıcımız telefonunun IP adresini görür ve kendi teknik kayıtlarında tutabilir. Biz IP adresini veritabanımıza kaydetmeyiz ve hiçbir amaçla kullanmayız.</p>
+<h3>5.8 Sunucumuza hiç gönderilmeyenler</h3>
+<p>Ad, e-posta, telefon numarası, adres, konum, rehber, fotoğraf, mesaj, reklam kimliği, cihazın donanım kimlikleri, yaş ya da doğum yılı.</p>
+
+<h2>6. Hatırlatmalar (bildirimler)</h2>
+<p>Oyun, birkaç oyun oynadıktan sonra “Sana hatırlatalım mı?” diye sorar. Yalnızca “Evet” dersen (Android 13 ve üzerinde telefonun kendi izin sorusundan sonra) hatırlatma gelir: günde en fazla bir tane, yalnızca gündüz. Hatırlatmalar telefonun içinde hazırlanır ve zamanlanır. Sunucudan bildirim gönderilmez, bildirim için hiçbir kimlik oluşturulmaz ve hiçbir bilgi telefondan çıkmaz. Hatırlatmalar herkes için aynı kurallarla, telefonun içinde; günlük serine, Dünya Kupası puanına, oyuna kaç gündür girmediğine ve genelde oynadığın saate göre hazırlanır. İçlerinde reklam ya da satış yoktur. <em>Ayarlar → Bildirimler</em> ile kapatabilirsin.</p>
+
+<h2>7. İzinler (Android)</h2>
+<div class="table-wrap"><table>
+	<tr><th scope="col">İzin</th><th scope="col">Kimden gelir, ne için?</th></tr>
+	<tr><td><code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code></td><td>Oyun ve Google reklam yazılımı: reklamlar ve çevrimiçi özellikler.</td></tr>
+	<tr><td><code>VIBRATE</code></td><td>Oyun: cevaplarda kısa titreşim (Ayarlar’dan kapatılabilir).</td></tr>
+	<tr><td><code>POST_NOTIFICATIONS</code></td><td>Oyun: hatırlatma göstermek. Yalnızca sen izin verirsen.</td></tr>
+	<tr><td><code>RECEIVE_BOOT_COMPLETED</code></td><td>Oyun: telefon yeniden başlayınca bekleyen hatırlatmaları yeniden kurmak. (Google reklam yazılımı da bu izni ister.)</td></tr>
+	<tr><td><code>AD_ID</code> (reklam kimliği; iki adla: <code>com.google.android.gms.permission.AD_ID</code> ve <code>android.permission.AD_ID</code>)</td><td>Google reklam yazılımı ve onu oyuna bağlayan eklenti: 16 yaş ve üzeri oyunculara reklam göstermek. İzin uygulamanın her kurulumunda bulunur; çocuklar için reklam istekleri bölüm 4.2’deki etiketlerle gider.</td></tr>
+	<tr><td><code>READ_BASIC_PHONE_STATE</code>, <code>WAKE_LOCK</code>, <code>FOREGROUND_SERVICE</code></td><td>Google reklam yazılımı ve onun kullandığı Android kütüphanesi (WorkManager) ekler. Oyunun kendi kodu bunları kullanmaz.</td></tr>
+</table></div>
+<p>Oyun konum, kamera, mikrofon, rehber, fotoğraf ya da depolama izni istemez.</p>
+
+<h2>8. Verileri neden işliyoruz? (hukuki dayanak)</h2>
+<div class="table-wrap"><table>
+	<tr><th scope="col">İşlem</th><th scope="col">Dayanak</th></tr>
+	<tr><td>Oyun verilerinin telefonda saklanması; Dünya Kupası sıralaması; bulut yedeği ve telefon taşıma</td><td>İstediğin hizmeti sunmak (KVKK md. 5/2-c; GDPR md. 6/1-b) ve oyunu çalıştırmaktaki meşru menfaatimiz (KVKK md. 5/2-f; GDPR md. 6/1-f)</td></tr>
+	<tr><td>Basit sayımlar, hata raporları, hile ve kötüye kullanıma karşı önlemler</td><td>Oyunu güvenli tutmak ve iyileştirmekteki meşru menfaatimiz (KVKK md. 5/2-f; GDPR md. 6/1-f)</td></tr>
+	<tr><td>Yaş sorusu</td><td>Çocuklara uygun reklam ayarını seçmekteki ve çocukları korumaktaki meşru menfaatimiz (KVKK md. 5/2-f; GDPR md. 6/1-f). Yanıt telefondan çıkmaz.</td></tr>
+	<tr><td>Kişiselleştirilmemiş reklamlar</td><td>Ücretsiz bir oyunu reklamla finanse etmekteki meşru menfaatimiz (KVKK md. 5/2-f; GDPR md. 6/1-f)</td></tr>
+	<tr><td>Kişiselleştirilmiş reklamlar (yalnızca 16 yaş ve üzeri)</td><td>Yalnızca Google’ın izin formunda verdiğin rıza (GDPR md. 6/1-a; KVKK md. 5/1). Form gösterilmediyse (bugün Türkiye dahil) kişiselleştirilmiş reklam istenmez. Rızanı <em>Ayarlar → Gizlilik seçenekleri</em> ile geri alabilirsin.</td></tr>
+	<tr><td>Hatırlatmalar</td><td>Senin izninle; veri telefondan çıkmaz</td></tr>
+</table></div>
+<p>Verilerini satmayız. Bizim topladığımız verileri reklam için kullanmayız ve senin hakkında profil çıkarmayız.</p>
+<p><strong>Nasıl toplanır, vermek zorunda mısın?</strong> Verileri, oyunu kullanırken uygulama aracılığıyla otomatik yollarla toplarız. Çevrimiçi özellikler isteğe bağlıdır: kapatırsan oyun internetsiz de çalışır; yalnızca sıralama, yedek ve telefon taşıma çalışmaz. Yaş sorusu yanıtlanmadan oyun başlamaz (yanıt telefonda kalır). Reklamlar ücretsiz oyunun bir parçasıdır ve oyunun içinden kapatılamaz.</p>
+
+<h2>9. Verileri kimler alır, nerede durur?</h2>
+<ul>
+	<li><strong>Supabase</strong> (veri işleyen): sunucumuzu ve veritabanımızı bizim adımıza barındırır. Veritabanımızın bulunduğu bölge: Batı AB (İrlanda), <code>eu-west-1</code>. Supabase verileri yalnızca bizim talimatımızla işler. <a href="https://supabase.com/privacy" rel="noopener">Supabase gizlilik politikası</a> · <a href="https://supabase.com/legal/customer-resources/data-processing-addendum" rel="noopener">veri işleme sözleşmesi</a></li>
+	<li><strong>Google</strong> (Google LLC ve bağlı şirketleri; AEA ve İsviçre’de Google Ireland Limited): reklam verilerini bölüm 4’te anlatıldığı gibi doğrudan telefondan alır ve dünyadaki kendi veri merkezlerinde, kendi politikasına göre işler.</li>
+	<li><strong>Diğer oyuncular:</strong> yalnızca Dünya Kupası sıralamasındaki bilgiler (bölüm 5.2).</li>
+</ul>
+<p>Başka kimseyle veri paylaşmayız; yasal bir zorunluluk olursa yetkili makamlar bunun dışındadır.</p>
+<p><strong>Yurt dışına aktarım:</strong> bu sağlayıcılar Türkiye dışındadır; bu yüzden yukarıdaki veriler yurt dışında (Supabase için yukarıdaki bölgede, Google için dünya genelinde) işlenir. Supabase’teki veriler Avrupa Birliği’nde (İrlanda) saklanır ve orada GDPR’nin korumasındadır. Reklam verilerini Google doğrudan telefondan, kendi sorumluluğunda alır. Supabase ve Google, Avrupa’dan yapılan aktarımlar için kendi sözleşmelerinde Avrupa Komisyonu’nun standart sözleşme maddelerini kullandıklarını belirtir. Bu konuda soruların olursa bize yazabilirsin.</p>
+
+<h2>10. Ne kadar saklıyoruz?</h2>
+<div class="table-wrap"><table>
+	<tr><th scope="col">Veri</th><th scope="col">Süre</th></tr>
+	<tr><td>Telefondaki veriler</td><td>Sen silene, uygulama verilerini temizleyene ya da uygulamayı kaldırana kadar</td></tr>
+	<tr><td>Sunucudaki cihaz kaydı (rastgele kimlik)</td><td>Yalnızca bağlanmış, yedeği ve sıralama kaydı olmayan cihaz: son bağlantıdan 30 gün sonra. Diğerleri: son bağlantıdan 400 gün sonra, ona bağlı her şeyle birlikte</td></tr>
+	<tr><td>Dünya Kupası sıralama kayıtları</td><td>Beş hafta; cevap kaydı yalnızca içinde bulunulan ve bir önceki hafta için</td></tr>
+	<tr><td>İnceleme için ayrılan şüpheli sonuçlar</td><td>60 gün (oyuncu başına en fazla 5)</td></tr>
+	<tr><td>Bulut yedeği</td><td>Oyuncu başına bir tane; sen silene ya da cihaz 400 gün görülmeyene kadar</td></tr>
+	<tr><td>Taşıma kodu</td><td>10 dakika</td></tr>
+	<tr><td>Günlük sayımlar (kimliksiz)</td><td>180 gün</td></tr>
+	<tr><td>Hata satırları (kimliksiz)</td><td>Son bildirimden 120 gün sonra</td></tr>
+	<tr><td>Kötüye kullanıma karşı istek sayaçları</td><td>2 gün</td></tr>
+	<tr><td>Silinen kimliğin özeti</td><td>30 gün (bkz. bölüm 12)</td></tr>
+	<tr><td>Google’daki reklam verileri</td><td>Google’ın kendi politikasına göre</td></tr>
+</table></div>
+<p>Sunucudaki temizlik kendiliğinden, sunucu kullanıldıkça ve küçük parçalar hâlinde yapılır; bu yüzden silme, sürenin dolmasından kısa bir süre sonra gerçekleşebilir.</p>
+
+<h2>11. Çocukların gizliliği</h2>
+<p>Flagopia çocuklar dahil her yaşa uygundur. Bu yüzden Google Play Aileler politikasını, Türkiye’de KVKK’yı, Avrupa’da GDPR’yi, Birleşik Krallık’ta UK GDPR’yi ve ABD’de COPPA’yı gözeterek tasarlanmıştır.</p>
+<ul>
+	<li>Çocuklardan ad, e-posta, telefon, fotoğraf, ses, konum ya da başka bir iletişim bilgisi <strong>toplamayız</strong>. Oyunda çocukların serbest metin yazabileceği ya da başkalarıyla iletişim kurabileceği bir yer yoktur.</li>
+	<li>Çocuklardan sunucumuza ulaşan veriler bölüm 5’te sayılanlardır: rastgele bir kimlik, oyun ilerlemesi, Dünya Kupası sonuçları, sayımlar ve hata raporları. Bunları yalnızca oyunu çalıştırmak, güvenli tutmak ve iyileştirmek için kullanırız (iç işleyiş); reklam ya da profil çıkarma için kullanmayız ve kimseye satmayız.</li>
+	<li>Çocuklara yalnızca çocuklara uygun, kişiselleştirilmemiş reklam gösterilir (bölüm 4.2).</li>
+	<li>Hatırlatmalar ancak izin verilirse gelir ve telefondan veri çıkarmaz (bölüm 6).</li>
+</ul>
+<p><strong>Ebeveynler:</strong> çocuğunuzun telefonunda <em>Ayarlar → Çevrimiçi özellikler</em> ile veri gönderimini durdurabilir, <em>Ayarlar → Çevrimiçi verilerimi sil</em> ile sunucudaki verileri silebilir, <em>Ayarlar → İlerlemeyi sıfırla</em> ile ilerlemeyi silebilir, uygulamayı kaldırarak telefondaki her şeyi temizleyebilirsiniz. Her türlü soru ve talep için: <a href="mailto:ugurca.digital@gmail.com">ugurca.digital@gmail.com</a>.</p>
+
+<h2>12. Seçeneklerin ve hakların</h2>
+<h3>12.1 Uygulamanın içinden</h3>
+<ul>
+	<li><strong>Ayarlar → Çevrimiçi özellikler:</strong> kapatınca sunucumuza hiçbir şey gönderilmez (yalnızca sen “Çevrimiçi verilerimi sil”e basarsan silme isteği gider). Sunucudaki mevcut veriler, sen silene ya da süreleri dolana kadar kalır.</li>
+	<li><strong>Ayarlar → Çevrimiçi verilerimi sil:</strong> rastgele kimliğini ve ona bağlı her şeyi (sıralama kayıtların, incelemeye ayrılmış sonuçların, bulut yedeğin, taşıma kodun, istek sayaçların) sunucudan hemen siler ve bu telefonda çevrimiçi özellikleri kapatır. Telefondaki ilerlemen kalır. Sunucuya ulaşılamazsa hiçbir şey değişmez; daha sonra yeniden deneyebilirsin. Sonradan çevrimiçi özellikleri yeniden açarsan yeni, boş bir kimlik oluşur.</li>
+	<li>Silmeden sonra tek bir şey 30 gün kalır: silinen rastgele kimliğin özeti (hash). Amacı, yolda kalmış geç bir isteğin silinen kaydı geri getirmesini önlemektir. Bu özet kimliğe geri çevrilemez ve başka hiçbir veriye bağlı değildir.</li>
+	<li>Kimliksiz günlük sayımlar ve hata satırları kimseye bağlı olmadığı için silme işleminden etkilenmez; bölüm 10’daki sürelerle kendiliğinden silinir.</li>
+	<li><strong>Ayarlar → Gizlilik seçenekleri</strong> (görünüyorsa) ve telefonunun reklam ayarları: bölüm 4.3.</li>
+	<li><strong>Ayarlar → Bildirimler:</strong> hatırlatmaları açar ya da kapatır.</li>
+</ul>
+<p><strong>Önemli:</strong> uygulamayı kaldırmak sunucudaki verileri silmez. Kaldırmadan önce “Çevrimiçi verilerimi sil”i kullan. Kullanmadıysan veriler bölüm 10’daki sürelerle kendiliğinden silinir.</p>
+<h3>12.2 Bize yazarak</h3>
+<p>Kişisel verilerinle ilgili olarak; işlenip işlenmediğini öğrenme, bilgi isteme, verilere erişme, düzeltilmesini ya da silinmesini isteme, işlemenin kısıtlanmasını isteme, işlemeye itiraz etme, verilerini taşıma, verilerinin yurt içinde ya da yurt dışında aktarıldığı üçüncü kişileri bilme, düzeltme ve silme işlemlerinin bu kişilere bildirilmesini isteme, yalnızca otomatik sistemlerle yapılan bir değerlendirmenin (ör. bölüm 5.2’deki şüpheli sonuç ayırma) aleyhine bir sonuç doğurmasına itiraz etme, verdiğin rızayı geri alma ve kanuna aykırı işleme yüzünden uğradığın zararın giderilmesini isteme haklarına sahipsin (KVKK md. 11; GDPR ve UK GDPR md. 15–22). Talebini <a href="mailto:ugurca.digital@gmail.com">ugurca.digital@gmail.com</a> adresine gönderebilirsin; en geç 30 gün içinde yanıtlarız.</p>
+<p><strong>Bilmen gereken bir sınır:</strong> sunucudaki kayıtlar adına ya da e-postana değil, yalnızca telefondaki rastgele kimliğe bağlıdır ve bu kimlik oyunda gösterilmez. Bu yüzden bize yazdığında kaydını bulamayız, gösteremeyiz ya da dışa aktaramayız; başkasının kaydını yanlışlıkla silmemek için tahmin de yürütmeyiz (GDPR md. 11). Silmek için telefondaki “Çevrimiçi verilerimi sil” düğmesini kullan. Telefona artık erişemiyorsan kayıt, bölüm 10’daki sürelerle (en geç son bağlantıdan 400 gün sonra) kendiliğinden silinir. Sunucuda hangi tür verilerin durduğunu bölüm 5 eksiksiz sayar. Haklarınla ilgili her soruyu yine 30 gün içinde yanıtlarız.</p>
+<p>Ayrıca yaşadığın ülkedeki veri koruma kurumuna şikâyette bulunabilirsin: Türkiye’de <a href="https://www.kvkk.gov.tr/" rel="noopener">Kişisel Verileri Koruma Kurulu</a>, AB’de yerel denetim makamı, Birleşik Krallık’ta ICO.</p>
+
+<h2>13. Güvenlik</h2>
+<ul>
+	<li>Sunucuyla bütün iletişim şifreli bağlantıyla (HTTPS) yapılır.</li>
+	<li>Sunucudaki tablolara dışarıdan doğrudan erişilemez; oyun yalnızca sınırlı sayıda işlevi çağırabilir ve bir oyuncunun kayıtlarına (herkese açık sıralama dışında) yalnızca o telefonun gizli anahtarıyla ulaşılır. Sunucu bu anahtarın kendisini değil, özetini saklar.</li>
+	<li>Telefondaki veriler, işletim sisteminin diğer uygulamalardan ayırdığı uygulamaya özel alanda durur.</li>
+</ul>
+<p>Hiçbir sistem tamamen güvenli değildir; telefonunun işletim sistemini güncel tutmanı öneririz.</p>
+
+<h2>14. Bu politikadaki değişiklikler</h2>
+<p>Oyun değiştikçe bu politikayı güncelleriz; en üstteki yürürlük tarihi değişir. Güncel metin her zaman bu sayfadadır. Oyunun içindeki <em>Ayarlar → Gizlilik politikası</em> ekranı bu politikanın kısa bir özetidir ve onunla birlikte güncellenir.</p>
+
+<h2>15. İletişim</h2>
+<p>İbrahim Ugurca<br>E-posta: <a href="mailto:ugurca.digital@gmail.com">ugurca.digital@gmail.com</a></p>
+</section>
+
+<!-- ============================== ENGLISH ============================== -->
+<section class="lang" id="en" lang="en">
+<h1>Flagopia Privacy Policy</h1>
+<p class="meta">Effective date: 22 November 2026 · App: Flagopia (Android package <code>com.flagopia.game</code>)</p>
+
+<div class="box summary">
+<h2>In short, for children and parents</h2>
+<ul>
+	<li><strong>No account, no login.</strong> We never ask for your name, email, phone number, photos, contacts or location.</li>
+	<li><strong>The game asks your age once.</strong> The answer stays on the phone. It is not sent to us or to anyone else.</li>
+	<li><strong>The game shows ads from Google.</strong> If you are under 16 (or your age is not known) you only get child-suitable ads that are not personalised. Ads never pop up by themselves in the middle of a game; during a game you only see one if you choose to watch it for a lifeline or an extra life.</li>
+	<li><strong>Online features:</strong> your phone makes up a random number. With it you appear on the weekly World Cup board under a made-up nickname, a backup of your progress is kept on our server, and simple things are counted. The number does not say who you are.</li>
+	<li><strong>You are in charge:</strong> <em>Settings → Online features</em> turns all of that off; <em>Settings → Delete my online data</em> removes your data from our server.</li>
+	<li><strong>Reminders</strong> only come if you say “Yes”, and they are made inside the phone; nothing leaves the phone for them.</li>
+	<li><strong>Parents:</strong> for any question, write to <a href="mailto:ugurca.digital@gmail.com">ugurca.digital@gmail.com</a>. The details are below.</li>
+</ul>
+</div>
+
+<h2>1. Who is responsible?</h2>
+<p>Flagopia is a Turkish/English flag quiz game for players of all ages. In this policy “we” means the developer of the game and the data controller, İbrahim Ugurca.</p>
+<p>Contact: <a href="mailto:ugurca.digital@gmail.com">ugurca.digital@gmail.com</a></p>
+<p>For advertising data, Google also decides on its own behalf, under its own privacy policy (see section 4).</p>
+
+<h2>2. At a glance</h2>
+<div class="table-wrap"><table>
+	<tr><th scope="col">What?</th><th scope="col">Where is it kept?</th><th scope="col">Why?</th></tr>
+	<tr><td>Settings and game progress</td><td>On the phone; with online features on, a backup copy on our server</td><td>To run the game and to move to a new phone</td></tr>
+	<tr><td>The answer to the age question</td><td>On the phone only</td><td>Child-safe ad settings</td></tr>
+	<tr><td>Random online ID</td><td>On the phone and on our server</td><td>So the board, the backup and the counts belong to the right device</td></tr>
+	<tr><td>World Cup score, made-up nickname, flag</td><td>On our server; shown to other players on the board</td><td>The weekly board</td></tr>
+	<tr><td>Simple counts (such as which game was played how often)</td><td>On our server, as daily totals, without an ID</td><td>To improve the game</td></tr>
+	<tr><td>Error notes</td><td>On the phone; with online features on, on our server without an ID</td><td>To fix bugs</td></tr>
+	<tr><td>Advertising data (such as IP address, advertising ID)</td><td>At Google; we do not see it</td><td>To show ads</td></tr>
+	<tr><td>Reminder times</td><td>On the phone only</td><td>To show reminders if you want them</td></tr>
+</table></div>
+
+<h2>3. What is stored on your phone</h2>
+<p>The following is kept in the app's own folder on the phone. Other apps cannot read it.</p>
+<ul>
+	<li><strong>Settings:</strong> language, music, sound effects, vibration, the online features switch, your reminder choice.</li>
+	<li><strong>Game progress:</strong> coins, experience points, best scores, games played, the game options you chose last, right/wrong counts per flag, daily streak, achievements, missions, World Tour stars, shop items, lifelines and similar game state.</li>
+	<li><strong>The age answer:</strong> at first start the game asks “How old are you?”. A birth year worked out from the age you type is stored on the phone only. It is never sent anywhere: not to our server, not into the cloud backup, not to Google. Google's ad system is only told “child settings on / off” (see section 4). The answer cannot be changed from inside the game.</li>
+	<li><strong>Local player number:</strong> a random number the game uses on the phone only. It never leaves the phone.</li>
+	<li><strong>Online ID</strong> (only created while online features are on): a random ID and a random secret key, plus scores and counts waiting to be sent (see section 5).</li>
+	<li><strong>Error notes:</strong> if something goes wrong in the game, a small technical note is kept: the kind of error, its message, where in the code it happened and the call chain, the screen that was open, app and game engine version, operating system and its version, device model, language/region setting, session number and time. The file on the phone contains the model and the language/region setting; what is sent to us is less (see section 5.5).</li>
+	<li><strong>Reminders:</strong> the text and time of up to three waiting reminders, and a small tally of the hours of the day you usually play (to pick the reminder time). These never leave the phone (see section 6).</li>
+	<li><strong>A copy before a move:</strong> if other progress is loaded onto this phone with “Move to a new phone”, a copy of the progress it replaced stays on the phone as a safety net.</li>
+	<li><strong>Google's ad system</strong> also keeps its own data on the phone (for example an adult's choice in the consent form). Google manages that.</li>
+</ul>
+<p><em>Settings → Reset progress</em> erases the game progress; settings, the age answer, the reminder choice and the online ID stay (the cloud backup is then updated with the reset progress). Uninstalling the app, or clearing the app's data in the phone settings, removes everything on the phone.</p>
+
+<h2>4. Ads (Google AdMob)</h2>
+<p>Flagopia is free and shows ads from Google AdMob. For this the game contains Google's Mobile Ads software (SDK) and Google's consent tool (UMP). There are two kinds of ads: ads you <strong>choose to watch</strong> for a reward, and ads <strong>between games</strong>. No ad pops up by itself during a game; during a game a rewarded ad opens only if you choose to watch one for a lifeline or to continue. Nothing in the game can be bought with real money.</p>
+<h3>4.1 Age first, ads after</h3>
+<p>The game does not start the ad system and does not request any ad until the age question has been answered.</p>
+<h3>4.2 Children (under 16, or age not known)</h3>
+<p>We treat a player as a child unless it is certain that they have turned 16. The rule is the same in every country. For children, every ad request tells Google:</p>
+<ul>
+	<li>the “child-directed treatment” and “under the age of consent” tags,</li>
+	<li>only ads rated for general audiences (G),</li>
+	<li>only non-personalised ads.</li>
+</ul>
+<p>Children are never shown a consent form, and Google's consent tool is not called for them at all. Google states in <a href="https://developers.google.com/admob/android/targeting" rel="noopener">its own documentation</a> that with these tags the advertising ID is not transmitted and personalised ads and remarketing are switched off. We cannot look inside Google's software; on this point we rely on Google's statement.</p>
+<h3>4.3 Players aged 16 and over</h3>
+<ul>
+	<li>Ads are rated “parental guidance” (PG) at most.</li>
+	<li>Google may show <strong>personalised ads</strong> only if you agree on Google's consent form; it then uses device information such as the advertising ID.</li>
+	<li>In countries where the law requires it (for example the European Economic Area, the United Kingdom and Switzerland), Google's consent form asks you first. Google's tool decides whether the form is needed. If a form was shown, you can change your choice under <em>Settings → Privacy options</em> (this button only appears when Google's tool says it is required).</li>
+	<li>In countries where the form is not shown (today this includes Turkey) you have not been asked, so the game requests <strong>non-personalised ads</strong> from Google. You can also delete the advertising ID in your phone's settings: <em>Settings → Google → (All services →) Ads → Delete advertising ID</em>, or at <a href="https://myadcenter.google.com/" rel="noopener">My Ad Center</a>.</li>
+</ul>
+<h3>4.4 What does Google receive?</h3>
+<p>Advertising data goes from the phone straight to Google; we do not see or store it. According to <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure" rel="noopener">Google's own disclosure</a>, the ad software automatically collects: the IP address (which may be used to estimate general location), interactions with the app (such as app launches, taps on ads, video views), diagnostic information (such as performance data) and device identifiers (the Android advertising ID, the app set ID). Google says it uses these for advertising, analytics and fraud prevention. The game does not give Google a name, an age or a birth year.</p>
+<p>More detail: <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">How Google uses information from sites or apps that use its services</a> · <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a> · <a href="https://support.google.com/admob/answer/6223431" rel="noopener">AdMob and the Google Play Families policy</a></p>
+
+<h2>5. Online features (our server: Supabase)</h2>
+<p>Online features are <strong>on</strong> after installation and work the same way for every player. You can turn them off at any time under <em>Settings → Online features</em>; while they are off the game sends nothing to our server (the one exception: the delete request, if you press “Delete my online data”), and it can be played without internet. Our server runs on the infrastructure of Supabase, a company that works on our behalf (see section 9). Every connection is encrypted (HTTPS).</p>
+<h3>5.1 The random ID</h3>
+<p>There is no account. Your phone makes up a random ID and a random secret key. They are not derived from your name, your phone or the advertising ID. With this ID the server keeps: only a fingerprint (hash) of the secret key, the moment the ID was created, the first and the last day it was seen, the app version, the platform (Android) and the game's language (Turkish / English); and, against cheating, a marker and time of the last accepted World Cup run, plus a flag with which we can send all of a device's results to review instead of the board.</p>
+<h3>5.2 The World Cup board</h3>
+<p>When you play the World Cup, each run that beats your best of the week is sent to the server; the server keeps only your best of the week on the board. What is sent: score, stage reached, number of bosses beaten, your made-up nickname, the flag you chose (a country code), title and frame; and, so that the server can work out the score again itself, the answer log of the run (numbers such as which option you picked in which question and in how many seconds). The server also notes the time the result arrived and the app version. Your phone's time-zone offset is sent to find the right week but is not stored.</p>
+<ul>
+	<li><strong>What other players see:</strong> your rank, score, stage, bosses beaten, nickname, flag, title and frame. Nothing else.</li>
+	<li><strong>Nicknames</strong> are put together from the game's ready-made word lists and a number. Nobody can type their own; the game has no chat or messaging.</li>
+	<li>Results the server finds suspicious (for example answers too fast for a person) are set aside for review (with the nickname, flag, title, frame and answer log) instead of going on the board. This happens automatically; if you think it was unfair, write to us.</li>
+</ul>
+<h3>5.3 Cloud backup and “Move to a new phone”</h3>
+<p>When your progress changes, the game uploads a copy of your whole progress and your settings (language, music, sound effects, vibration, the online features switch) to the server. One backup is kept per player; a new one replaces the old one. Next to it the server keeps the time it was saved, its size and the app version. <strong>Not in the backup:</strong> the age answer / birth year, the online ID and secret key, the local player number, your reminder choice.</p>
+<p><em>Settings → Move to a new phone</em> shows a twelve-digit, single-use code on the old phone that is valid for ten minutes. Type it on the new phone and your progress arrives there. No email is needed. The server keeps only a fingerprint of the code. After a move, the online ID on the old phone stops working.</p>
+<h3>5.4 Simple counts</h3>
+<p>To improve the game we count: app starts, which game mode was played how often and for how many seconds in total, the screen on which the app was left, levels reached, World Tour levels cleared, rewarded ads watched to the end and between-game ads shown, World Cup runs, and phone moves. These are names from fixed lists; there is no free text.</p>
+<p>On the server the counts are kept as <strong>daily totals</strong>, and the totals contain no player ID. The random ID is used only to check that a request comes from a valid device and to remember “was this device counted today, and how many days ago was it first seen” (so we can see how many players come back after some days). No advertising ID, device model, location or age is part of any count.</p>
+<h3>5.5 Error reports</h3>
+<p>With online features on, this part of the error notes from section 3 is sent to us: the kind of error, the error message, where in the code it happened and the call chain, the screen that was open, app and game engine version, operating system and its version, and the <strong>maker</strong> of the device (not the exact model). The language/region setting, the session number and times are not sent. The server folds the same error into one row and counts how often it was reported; these rows contain no player ID.</p>
+<h3>5.6 Remote settings</h3>
+<p>The game fetches a short list of settings from the server (for example a maintenance message, the oldest supported version, a feature being on or off). They are the same for everybody.</p>
+<h3>5.7 Technical connection data</h3>
+<p>As with any internet connection, our infrastructure provider sees your phone's IP address when a request arrives and may keep it in its own technical logs. We do not store the IP address in our database and do not use it for anything.</p>
+<h3>5.8 What is never sent to our server</h3>
+<p>Name, email, phone number, address, location, contacts, photos, messages, the advertising ID, hardware identifiers of the device, age or birth year.</p>
+
+<h2>6. Reminders (notifications)</h2>
+<p>After you have played a few games, the game asks “Shall we remind you?”. Only if you say “Yes” (and, on Android 13 and newer, after the phone's own permission question) do reminders arrive: at most one a day, in the daytime only. Reminders are prepared and scheduled inside the phone. No notification is sent from a server, no identifier is created for notifications, and nothing leaves the phone. Reminders follow the same rules for everyone and are worked out on the phone from your daily streak, your World Cup score, how many days you have been away and the hour you usually play. They contain no ads or offers. You can turn them off under <em>Settings → Notifications</em>.</p>
+
+<h2>7. Permissions (Android)</h2>
+<div class="table-wrap"><table>
+	<tr><th scope="col">Permission</th><th scope="col">Who adds it, and what for?</th></tr>
+	<tr><td><code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code></td><td>The game and Google's ad software: ads and online features.</td></tr>
+	<tr><td><code>VIBRATE</code></td><td>The game: a short vibration on answers (can be turned off in Settings).</td></tr>
+	<tr><td><code>POST_NOTIFICATIONS</code></td><td>The game: showing reminders. Only if you allow it.</td></tr>
+	<tr><td><code>RECEIVE_BOOT_COMPLETED</code></td><td>The game: putting waiting reminders back after the phone restarts. (Google's ad software asks for it too.)</td></tr>
+	<tr><td><code>AD_ID</code> (advertising ID; under two names: <code>com.google.android.gms.permission.AD_ID</code> and <code>android.permission.AD_ID</code>)</td><td>Google's ad software and the plugin that connects it to the game: showing ads to players aged 16 and over. The permission is part of every installation of the app; for children, ad requests go out with the tags described in section 4.2.</td></tr>
+	<tr><td><code>READ_BASIC_PHONE_STATE</code>, <code>WAKE_LOCK</code>, <code>FOREGROUND_SERVICE</code></td><td>Added by Google's ad software and the Android library it uses (WorkManager). The game's own code does not use them.</td></tr>
+</table></div>
+<p>The game does not ask for location, camera, microphone, contacts, photos or storage permissions.</p>
+
+<h2>8. Why we process data (legal bases)</h2>
+<div class="table-wrap"><table>
+	<tr><th scope="col">Processing</th><th scope="col">Basis</th></tr>
+	<tr><td>Storing game data on the phone; the World Cup board; cloud backup and moving phones</td><td>Providing the service you asked for (KVKK Art. 5(2)(c); GDPR Art. 6(1)(b)) and our legitimate interest in running the game (KVKK Art. 5(2)(f); GDPR Art. 6(1)(f))</td></tr>
+	<tr><td>Simple counts, error reports, measures against cheating and abuse</td><td>Our legitimate interest in keeping the game safe and improving it (KVKK Art. 5(2)(f); GDPR Art. 6(1)(f))</td></tr>
+	<tr><td>The age question</td><td>Our legitimate interest in choosing child-safe ad settings and in protecting children (KVKK Art. 5(2)(f); GDPR Art. 6(1)(f)). The answer never leaves the phone.</td></tr>
+	<tr><td>Non-personalised ads</td><td>Our legitimate interest in funding a free game with ads (KVKK Art. 5(2)(f); GDPR Art. 6(1)(f))</td></tr>
+	<tr><td>Personalised ads (players aged 16 and over only)</td><td>Only your consent given on Google's consent form (GDPR Art. 6(1)(a); KVKK Art. 5(1)). Where no form is shown (today this includes Turkey), personalised ads are not requested. You can withdraw consent under <em>Settings → Privacy options</em>.</td></tr>
+	<tr><td>Reminders</td><td>With your permission; no data leaves the phone</td></tr>
+</table></div>
+<p>We do not sell your data. We do not use the data we collect for advertising, and we do not build a profile of you.</p>
+<p><strong>How is it collected, and do you have to give it?</strong> We collect the data automatically, through the app, while you use the game. Online features are optional: with them off the game still works, also without internet; only the board, the backup and moving phones do not. The game does not start until the age question is answered (the answer stays on the phone). Ads are part of the free game and cannot be switched off inside it.</p>
+
+<h2>9. Who receives data, and where is it kept?</h2>
+<ul>
+	<li><strong>Supabase</strong> (processor): hosts our server and database on our behalf. Region of our database: West EU (Ireland), <code>eu-west-1</code>. Supabase processes the data only on our instructions. <a href="https://supabase.com/privacy" rel="noopener">Supabase privacy policy</a> · <a href="https://supabase.com/legal/customer-resources/data-processing-addendum" rel="noopener">data processing addendum</a></li>
+	<li><strong>Google</strong> (Google LLC and its affiliates; in the EEA and Switzerland, Google Ireland Limited): receives advertising data straight from the phone as described in section 4 and processes it in its own data centres around the world, under its own policy.</li>
+	<li><strong>Other players:</strong> only what is on the World Cup board (section 5.2).</li>
+</ul>
+<p>We share data with nobody else; authorities are the exception where the law obliges us.</p>
+<p><strong>Transfers abroad:</strong> these providers are outside Turkey, so the data above is processed abroad (for Supabase in the region named above, for Google worldwide). The data at Supabase is stored in the European Union (Ireland), where the GDPR protects it. Google receives advertising data straight from the phone, under its own responsibility. Supabase and Google state that their contracts use the European Commission's standard contractual clauses for transfers from Europe. If you have questions about this, write to us.</p>
+
+<h2>10. How long do we keep data?</h2>
+<div class="table-wrap"><table>
+	<tr><th scope="col">Data</th><th scope="col">Kept for</th></tr>
+	<tr><td>Data on the phone</td><td>Until you erase it, clear the app's data or uninstall the app</td></tr>
+	<tr><td>Device record on the server (random ID)</td><td>A device that only ever connected, with no backup and no board entry: 30 days after its last connection. Any other: 400 days after its last connection, together with everything linked to it</td></tr>
+	<tr><td>World Cup board entries</td><td>Five weeks; the answer log only for the current week and the one before</td></tr>
+	<tr><td>Suspicious results set aside for review</td><td>60 days (at most 5 per player)</td></tr>
+	<tr><td>Cloud backup</td><td>One per player; until you delete it or the device has not been seen for 400 days</td></tr>
+	<tr><td>Move code</td><td>10 minutes</td></tr>
+	<tr><td>Daily counts (no ID)</td><td>180 days</td></tr>
+	<tr><td>Error rows (no ID)</td><td>120 days after the last report</td></tr>
+	<tr><td>Request counters against abuse</td><td>2 days</td></tr>
+	<tr><td>Fingerprint of a deleted ID</td><td>30 days (see section 12)</td></tr>
+	<tr><td>Advertising data at Google</td><td>As set out in Google's own policy</td></tr>
+</table></div>
+<p>The clean-up on the server runs by itself, in small steps, while the server is in use; so removal can happen a short while after a period has ended.</p>
+
+<h2>11. Children's privacy</h2>
+<p>Flagopia is suitable for all ages, including children. It is therefore designed with the Google Play Families policy, KVKK in Turkey, the GDPR in Europe, the UK GDPR in the United Kingdom and COPPA in the United States in mind.</p>
+<ul>
+	<li>We <strong>do not collect</strong> a name, email, phone number, photo, voice, location or any other contact detail from children. The game has no place where a child can type free text or communicate with others.</li>
+	<li>What reaches our server from children is what section 5 lists: a random ID, game progress, World Cup results, counts and error reports. We use it only to run the game, keep it safe and improve it (internal operations); not for advertising or profiling, and we sell it to nobody.</li>
+	<li>Children only get child-suitable, non-personalised ads (section 4.2).</li>
+	<li>Reminders only come if they are allowed, and they send no data off the phone (section 6).</li>
+</ul>
+<p><strong>Parents:</strong> on your child's phone you can stop data being sent with <em>Settings → Online features</em>, delete the data on the server with <em>Settings → Delete my online data</em>, erase progress with <em>Settings → Reset progress</em>, and remove everything on the phone by uninstalling the app. For any question or request: <a href="mailto:ugurca.digital@gmail.com">ugurca.digital@gmail.com</a>.</p>
+
+<h2>12. Your choices and your rights</h2>
+<h3>12.1 Inside the app</h3>
+<ul>
+	<li><strong>Settings → Online features:</strong> when off, nothing is sent to our server (except the delete request itself, if you press “Delete my online data”). Data already on the server stays until you delete it or its period ends.</li>
+	<li><strong>Settings → Delete my online data:</strong> removes your random ID and everything linked to it (your board entries, results set aside for review, your cloud backup, your move code, your request counters) from the server at once, and turns online features off on this phone. Your progress on the phone stays. If the server cannot be reached nothing changes, and you can try again later. If you turn online features on again later, a new, empty ID is made.</li>
+	<li>After deletion one thing stays for 30 days: a fingerprint (hash) of the deleted random ID. Its purpose is to stop a late request that was still on its way from bringing the deleted record back. It cannot be turned back into the ID and is linked to no other data.</li>
+	<li>The daily counts and error rows are not linked to anyone, so deletion does not touch them; they are removed by themselves after the periods in section 10.</li>
+	<li><strong>Settings → Privacy options</strong> (when shown) and your phone's ad settings: section 4.3.</li>
+	<li><strong>Settings → Notifications:</strong> turns reminders on or off.</li>
+</ul>
+<p><strong>Important:</strong> uninstalling the app does not delete the data on the server. Use “Delete my online data” before you uninstall. If you did not, the data is removed by itself after the periods in section 10.</p>
+<h3>12.2 By writing to us</h3>
+<p>Regarding your personal data you have the right to learn whether it is processed, to ask for information, to access it, to have it corrected or erased, to have processing restricted, to object to processing, to data portability, to know the third parties in Turkey or abroad to whom it is transferred, to have corrections and deletions passed on to them, to object to a result against you that comes solely from automated processing (such as a run being set aside, section 5.2), to withdraw a consent you gave, and to claim compensation for damage caused by unlawful processing (KVKK Art. 11; GDPR and UK GDPR Art. 15–22). Send your request to <a href="mailto:ugurca.digital@gmail.com">ugurca.digital@gmail.com</a>; we answer within 30 days at the latest.</p>
+<p><strong>A limit you should know:</strong> the records on the server are linked only to the random ID on the phone, not to your name or email, and the game does not show that ID. So when you write to us we cannot find, show or export your record, and we do not guess, so that we never delete somebody else's record by mistake (GDPR Art. 11). To delete, use “Delete my online data” on the phone. If you no longer have the phone, the record is removed by itself after the periods in section 10 (at the latest 400 days after the last connection). Section 5 lists every kind of data the server holds. We still answer every question about your rights within 30 days.</p>
+<p>You can also complain to the data protection authority where you live: in Turkey the <a href="https://www.kvkk.gov.tr/" rel="noopener">Personal Data Protection Board (KVKK)</a>, in the EU your local supervisory authority, in the United Kingdom the ICO.</p>
+
+<h2>13. Security</h2>
+<ul>
+	<li>All communication with the server uses an encrypted connection (HTTPS).</li>
+	<li>The tables on the server cannot be reached directly from outside; the game can only call a small, fixed set of functions, and a player's records (apart from the public board) can only be reached with that phone's secret key. The server stores a fingerprint of the key, not the key itself.</li>
+	<li>Data on the phone is kept in app-private storage that the operating system separates from other apps.</li>
+</ul>
+<p>No system is completely secure; we recommend keeping your phone's operating system up to date.</p>
+
+<h2>14. Changes to this policy</h2>
+<p>We update this policy when the game changes; the effective date at the top changes with it. The current text is always on this page. The <em>Settings → Privacy policy</em> screen in the game is a short summary of this policy and is updated together with it.</p>
+
+<h2>15. Contact</h2>
+<p>İbrahim Ugurca<br>Email: <a href="mailto:ugurca.digital@gmail.com">ugurca.digital@gmail.com</a></p>
+</section>
+
+<footer>
+	<p>Flagopia · com.flagopia.game · 2026-11-22</p>
+</footer>
+</main>
+<script>
+(function () {
+	var doc = document.documentElement;
+	doc.className += " js";
+	var links = document.querySelectorAll("nav.lang a");
+	function pick() {
+		var h = location.hash.replace("#", "");
+		if (h === "tr" || h === "en") return h;
+		var q = /[?&]lang=(tr|en)\b/.exec(location.search);
+		if (q) return q[1];
+		var nav = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+		return nav.toLowerCase().indexOf("tr") === 0 ? "tr" : "en";
+	}
+	function show(lang) {
+		document.getElementById("tr").classList.toggle("active", lang === "tr");
+		document.getElementById("en").classList.toggle("active", lang === "en");
+		doc.lang = lang;
+		document.title = lang === "tr" ? "Flagopia – Gizlilik Politikası" : "Flagopia – Privacy Policy";
+		for (var i = 0; i < links.length; i++) {
+			links[i].setAttribute("aria-current", links[i].getAttribute("data-lang") === lang ? "true" : "false");
+		}
+	}
+	for (var i = 0; i < links.length; i++) {
+		links[i].addEventListener("click", function (e) {
+			e.preventDefault();
+			var lang = this.getAttribute("data-lang");
+			history.replaceState(null, "", "#" + lang);
+			show(lang);
+			window.scrollTo(0, 0);
+		});
+	}
+	window.addEventListener("hashchange", function () { show(pick()); });
+	show(pick());
+})();
+</script>
+</body>
+</html>
