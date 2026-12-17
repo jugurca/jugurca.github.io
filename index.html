@@ -1,18 +1,332 @@
-<!doctype html>
-<html lang="tr">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Flagopia</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flagopia: World Flag Quiz</title>
+<meta name="description" content="Guess flags, find countries on the map, and beat cartoon bosses in 20 game modes">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-itunes-app" content="app-id=6840656151">
+<meta name="theme-color" content="#5a35d8">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://jugurca.github.io/">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Flagopia">
+<meta property="og:url" content="https://jugurca.github.io/">
+<meta property="og:title" content="Flagopia: World Flag Quiz">
+<meta property="og:description" content="Guess flags, find countries on the map, and beat cartoon bosses in 20 game modes">
+<meta property="og:image" content="https://jugurca.github.io/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Flagopia wordmark with the mascot Tombi, three flags and a broken chain.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Flagopia: World Flag Quiz">
+<meta name="twitter:description" content="Guess flags, find countries on the map, and beat cartoon bosses in 20 game modes">
+<meta name="twitter:image" content="https://jugurca.github.io/assets/og.jpg">
 <style>
-:root{color-scheme:light dark}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:40rem;margin:0 auto;padding:3rem 1rem;line-height:1.6}
-a{color:#7c5cff}
+@font-face{font-family:"Nunito";src:url("assets/fonts/Nunito.ttf") format("truetype");font-weight:200 1000;font-style:normal;font-display:swap}
+:root{
+	color-scheme:light dark;
+	--bg:#f6f4ff;--card:#ffffff;--text:#1f1a3d;--muted:#5b5680;--accent:#6a4cff;--line:#e3defa;
+	--gold:#ffb02e;--gold-deep:#c77a00;--ink:#1f1a3d;
+	--hero-a:#5a35d8;--hero-b:#4650dc;--hero-c:#2a6fd0;
+	--shadow:0 10px 30px rgba(60,40,160,.14);
+}
+@media (prefers-color-scheme:dark){
+	:root{--bg:#120c33;--card:#1d1650;--text:#f1eeff;--muted:#b7b0e0;--accent:#a58fff;--line:#322a73;
+		--hero-a:#3a1fa8;--hero-b:#2f36a8;--hero-c:#1c4f9c;--shadow:0 10px 30px rgba(0,0,0,.35)}
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Nunito",ui-rounded,"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:1.0625rem;line-height:1.55;font-weight:600;overflow-wrap:break-word}
+img,video{max-width:100%;height:auto;display:block}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--text);outline-offset:3px;border-radius:8px}
+.hero :focus-visible{outline-color:var(--gold)}
+.skip:focus-visible{outline-color:#fff}
+h1,h2,h3{line-height:1.15;margin:0;font-weight:900}
+h2{font-size:clamp(1.6rem,4.5vw,2.3rem);text-align:center;margin-bottom:28px}
+p{margin:0}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left))}
+.skip{position:absolute;left:-999px;top:0;background:var(--gold);color:var(--ink);padding:12px 16px;border-radius:0 0 12px 0;font-weight:800;z-index:5}
+.skip:focus{left:0}
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(140deg,var(--hero-a),var(--hero-b) 50%,var(--hero-c));padding:14px 0 72px}
+.hero::before{content:"";position:absolute;inset:-40%;background:repeating-conic-gradient(from 0deg at 72% 46%,rgba(255,255,255,.07) 0 9deg,rgba(255,255,255,0) 9deg 18deg);pointer-events:none}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:44px;background:var(--bg);border-radius:44px 44px 0 0}
+.hero .wrap{position:relative;z-index:1}
+.langs{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;list-style:none;margin:0;padding:0}
+.langs a{display:flex;align-items:center;justify-content:center;min-width:48px;min-height:48px;padding:0 10px;border-radius:14px;color:#fff;text-decoration:none;font-weight:800;font-size:.95rem;letter-spacing:.02em;background:rgba(20,10,80,.28);border:2px solid transparent}
+.langs a:hover{background:rgba(20,10,80,.45)}
+.langs a[aria-current="true"]{background:#fff;color:#2b1d7a}
+.hero-grid{display:grid;gap:36px;align-items:center;margin-top:28px}
+.brand{display:flex;align-items:center;gap:16px}
+.brand img{width:84px;height:84px;border-radius:22px;box-shadow:0 8px 22px rgba(10,5,60,.35)}
+h1{font-size:clamp(2.6rem,11vw,4.6rem);letter-spacing:-.01em;text-shadow:0 4px 0 rgba(20,10,80,.35)}
+h1 span{color:var(--gold)}
+.tagline{font-size:clamp(1.35rem,5vw,2rem);font-weight:900;margin-top:22px;line-height:1.2}
+.lead{font-size:1.1rem;margin-top:12px;max-width:34em;color:#eef0ff}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:28px}
+.btn{display:inline-flex;flex-direction:column;justify-content:center;min-height:64px;padding:10px 26px;border-radius:20px;background:var(--gold);color:var(--ink);text-decoration:none;box-shadow:0 6px 0 var(--gold-deep),0 14px 26px rgba(10,5,60,.3);transition:transform .12s ease,box-shadow .12s ease}
+.btn small{font-size:.82rem;font-weight:800;opacity:.85;line-height:1.2}
+.btn strong{font-size:1.2rem;font-weight:900;line-height:1.25}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--gold-deep),0 18px 30px rgba(10,5,60,.34)}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--gold-deep),0 6px 12px rgba(10,5,60,.3)}
+.pill{display:inline-flex;align-items:center;min-height:48px;padding:8px 18px;border-radius:999px;border:2px dashed rgba(255,255,255,.6);color:#fff;font-weight:800;font-size:.98rem}
+.art{justify-self:center;width:min(78vw,380px)}
+.art img{width:100%;border-radius:36px;border:6px solid #fff;box-shadow:0 22px 50px rgba(10,5,60,.45);transform:rotate(3deg);animation:bob 5s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:rotate(3deg) translateY(0)}50%{transform:rotate(1.5deg) translateY(-10px)}}
+
+/* sections */
+section{padding:56px 0}
+section.tight{padding-top:20px}
+.shots{display:flex;gap:16px;list-style:none;margin:0;padding:6px max(20px,env(safe-area-inset-right)) 22px max(20px,env(safe-area-inset-left));overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left));-webkit-overflow-scrolling:touch}
+.shots li{flex:0 0 min(70vw,270px);scroll-snap-align:center}
+.shots img{width:100%;border-radius:24px;box-shadow:var(--shadow);background:var(--line)}
+.feats{display:grid;gap:16px;list-style:none;margin:0;padding:0}
+.feats li{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-radius:24px;padding:20px;box-shadow:var(--shadow)}
+.ico{flex:0 0 52px;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff}
+.ico svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.c1{background:#6a4cff}.c2{background:#1f9d6b}.c3{background:#2a7fd8}.c4{background:#d9480f}.c5{background:#b7791f}.c6{background:#c2327a}.c7{background:#0f8a9c}.c8{background:#7a3fd0}
+.feats h3{font-size:1.2rem;margin-bottom:6px}
+.feats p{color:var(--muted);font-size:1rem}
+.facts{list-style:none;margin:0 auto;padding:0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:900px}
+.facts li{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:800;font-size:.98rem}
+.facts li::before{content:"\2713";color:#1f9d6b;font-weight:900;margin-right:8px}
+.trailer{display:grid;gap:24px;justify-items:center;background:var(--card);border:2px solid var(--line);border-radius:32px;padding:28px 20px;box-shadow:var(--shadow)}
+.trailer h2{margin-bottom:12px}
+.trailer p{color:var(--muted);text-align:center}
+.trailer video{width:100%;max-width:300px;aspect-ratio:9/16;border-radius:24px;background:#120c33}
+.final{text-align:center}
+.final img{width:100%;max-width:820px;margin:0 auto 28px;border-radius:28px;box-shadow:var(--shadow)}
+.final .cta-row{justify-content:center;margin-top:0}
+.final .pill{border-color:var(--muted);color:var(--text)}
+footer{border-top:2px solid var(--line);padding:28px 0 calc(36px + env(safe-area-inset-bottom));text-align:center;color:var(--muted);font-size:.95rem}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin-bottom:8px}
+footer nav a{display:inline-flex;align-items:center;min-height:48px;padding:0 8px;font-weight:800}
+footer .tm{font-size:.8rem;margin-top:10px;max-width:46em;margin-left:auto;margin-right:auto}
+
+@media (min-width:600px){
+	.feats{grid-template-columns:1fr 1fr}
+}
+@media (min-width:900px){
+	.hero{padding-bottom:96px}
+	.hero-grid{grid-template-columns:1.15fr .85fr;margin-top:44px}
+	.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;overflow:visible;padding-top:0;padding-bottom:0}
+	.trailer{grid-template-columns:1fr 300px;justify-items:start;align-items:center;padding:40px 48px;gap:48px}
+	.trailer h2,.trailer p{text-align:left}
+	section{padding:72px 0}
+}
+@media (prefers-reduced-motion:reduce){
+	html{scroll-behavior:auto}
+	.art img{animation:none}
+	.btn{transition:none}
+	.btn:hover,.btn:active{transform:none}
+}
 </style>
+<noscript><style>.langs{display:none}</style></noscript>
 </head>
 <body>
-<h1>Flagopia</h1>
-<p>Her yaştan oyuncu için bayrak bilgi oyunu. / A flag quiz game for players of all ages.</p>
-<p><a href="flagopia/privacy/">Gizlilik Politikası / Privacy Policy</a></p>
+<a class="skip" href="#main" data-i18n="shots_h">A look inside the game</a>
+<header class="hero">
+	<div class="wrap">
+		<nav aria-label="Language" data-i18n-label="lang_label">
+			<ul class="langs">
+				<li><a href="?lang=en" data-lang="en" lang="en" hreflang="en" title="English" aria-label="English" aria-current="true">EN</a></li>
+				<li><a href="?lang=tr" data-lang="tr" lang="tr" hreflang="tr" title="Türkçe" aria-label="Türkçe">TR</a></li>
+				<li><a href="?lang=de" data-lang="de" lang="de" hreflang="de" title="Deutsch" aria-label="Deutsch">DE</a></li>
+				<li><a href="?lang=es" data-lang="es" lang="es" hreflang="es" title="Español" aria-label="Español">ES</a></li>
+				<li><a href="?lang=fr" data-lang="fr" lang="fr" hreflang="fr" title="Français" aria-label="Français">FR</a></li>
+				<li><a href="?lang=id" data-lang="id" lang="id" hreflang="id" title="Bahasa Indonesia" aria-label="Bahasa Indonesia">ID</a></li>
+				<li><a href="?lang=it" data-lang="it" lang="it" hreflang="it" title="Italiano" aria-label="Italiano">IT</a></li>
+				<li><a href="?lang=pt" data-lang="pt" lang="pt-BR" hreflang="pt-BR" title="Português (Brasil)" aria-label="Português (Brasil)">PT</a></li>
+			</ul>
+		</nav>
+		<div class="hero-grid">
+			<div>
+				<div class="brand">
+					<img src="assets/icon-192.png" width="192" height="192" alt="">
+					<h1>Flag<span>opia</span></h1>
+				</div>
+				<p class="tagline" data-i18n="tagline">Flag fun for everyone</p>
+				<p class="lead" data-i18n="desc">Guess flags, find countries on the map, and beat cartoon bosses in 20 game modes</p>
+				<div class="cta-row">
+					<a class="btn" href="https://apps.apple.com/app/id6840656151" rel="noopener">
+						<small data-i18n="cta_small">Free for iPhone and iPad</small>
+						<strong data-i18n="cta_big">Get it on the App Store</strong>
+					</a>
+					<span class="pill" data-i18n="soon">Google Play: coming soon</span>
+				</div>
+			</div>
+			<div class="art">
+				<img src="assets/mascot.webp" width="500" height="500" alt="Tombi, the little globe explorer" data-i18n-alt="mascot" fetchpriority="high">
+			</div>
+		</div>
+	</div>
+</header>
+
+<main id="main">
+	<section class="tight" aria-labelledby="h-shots">
+		<div class="wrap"><h2 id="h-shots" data-i18n="shots_h">A look inside the game</h2></div>
+		<div class="wrap" style="padding:0">
+			<ul class="shots" id="shots" tabindex="0" aria-labelledby="h-shots">
+				<li><img src="assets/shots/en/01_guess.webp" width="540" height="960" loading="lazy" decoding="async" alt="Classic quiz: Kenya&#x27;s flag with four country names, the right answer in green and a combo of four."></li>
+				<li><img src="assets/shots/en/02_chains.webp" width="540" height="960" loading="lazy" decoding="async" alt="Home screen: chains break off the game mode cards as new modes unlock."></li>
+				<li><img src="assets/shots/en/03_map.webp" width="540" height="960" loading="lazy" decoding="async" alt="Find on the Map: Italy is highlighted on a map of Europe after a bullseye tap."></li>
+				<li><img src="assets/shots/en/04_boss.webp" width="540" height="960" loading="lazy" decoding="async" alt="Boss battle: a right answer about Norway&#x27;s flag hits the mountain boss."></li>
+				<li><img src="assets/shots/en/05_tour.webp" width="540" height="960" loading="lazy" decoding="async" alt="World Tour map: a path of levels with stars leading to a boss."></li>
+				<li><img src="assets/shots/en/06_memory.webp" width="540" height="960" loading="lazy" decoding="async" alt="Memory mode: flag cards matched with country names on a grid of cards."></li>
+				<li><img src="assets/shots/en/07_atlas.webp" width="540" height="960" loading="lazy" decoding="async" alt="Atlas: collection sets, continent filters and a grid of flags of the Americas."></li>
+				<li><img src="assets/shots/en/08_board.webp" width="540" height="960" loading="lazy" decoding="async" alt="World Cup weekly board with ranked players and the player&#x27;s own row highlighted."></li>
+			</ul>
+		</div>
+	</section>
+
+	<section aria-labelledby="h-feat">
+		<div class="wrap">
+			<h2 id="h-feat" data-i18n="feat_h">What you do in Flagopia</h2>
+			<ul class="feats">
+				<li><span class="ico c1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 5h12l-2.5 4L17 13H5"/></svg></span><div><h3 data-i18n="f1t">20 game modes</h3><p data-i18n="f1d">From Classic, Blitz, and Survival to Spot the Fake, Mystery Flag, Capitals, Memory, and Puzzle.</p></div></li>
+				<li><span class="ico c2" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0C18.500 15 12 21 12 21z"/><circle cx="12" cy="10" r="2.4"/></svg></span><div><h3 data-i18n="f2t">Map games</h3><p data-i18n="f2d">Find on the Map, Silhouette, and Neighbours.</p></div></li>
+				<li><span class="ico c3" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.8 3 2.800 15 0 18"/><path d="M12 3c-2.800 3-2.800 15 0 18"/></svg></span><div><h3 data-i18n="f3t">World Tour</h3><p data-i18n="f3d">97 levels across 5 continents and a world finale, with boss battles along the way.</p></div></li>
+				<li><span class="ico c4" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16"/><path d="M8.500 3v4"/><path d="M15.500 3v4"/></svg></span><div><h3 data-i18n="f4t">Something new every day</h3><p data-i18n="f4d">Daily Challenge, Boss of the Day, and Secret Country, a puzzle with one country and six guesses.</p></div></li>
+				<li><span class="ico c5" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4"/><path d="M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4"/><path d="M8 20h8"/></svg></span><div><h3 data-i18n="f5t">Weekly leaderboard</h3><p data-i18n="f5d">Climb the weekly leaderboard in Flagopia&#x27;s own ranked flag run.</p></div></li>
+				<li><span class="ico c6" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.500-5-1.500-8-1v13c3-.5 6-.5 8 1 2-1.500 5-1.500 8-1V5c-3-.5-6-.5-8 1z"/><path d="M12 6v13"/></svg></span><div><h3 data-i18n="f6t">Your Atlas</h3><p data-i18n="f6d">Every flag you learn fills in your Atlas, where each country has its own sheet with its capital, population, currency, neighbors, and a small map.</p></div></li>
+				<li><span class="ico c7" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2.500 19c.5-3 2.500-4.500 5.500-4.500"/><path d="M21.500 19c-.5-3-2.500-4.500-5.500-4.500"/><path d="M12 14v6"/></svg></span><div><h3 data-i18n="f7t">Head to Head</h3><p data-i18n="f7d">Share one device with a friend and see who answers faster.</p></div></li>
+				<li><span class="ico c8" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.500l2.600 5.300 5.900.9-4.300 4.100 1 5.800L12 16.900l-5.200 2.700 1-5.800L3.500 9.700l5.900-.9z"/></svg></span><div><h3 data-i18n="f8t">Dress up Tombi</h3><p data-i18n="f8d">Earn stars, coins, and achievements, and dress Tombi in hats, glasses, and capes.</p></div></li>
+			</ul>
+		</div>
+	</section>
+
+	<section class="tight" aria-labelledby="h-facts">
+		<div class="wrap">
+			<h2 id="h-facts" data-i18n="facts_h">Good to know</h2>
+			<ul class="facts">
+				<li data-i18n="fact1">Almost 250 flags: 198 countries plus territories</li>
+				<li data-i18n="fact2">Free, with no in-app purchases</li>
+				<li data-i18n="fact3">No account or sign-up is needed</li>
+				<li data-i18n="fact4">An internet connection is required to play</li>
+				<li data-i18n="fact5">Available in 8 languages</li>
+			</ul>
+		</div>
+	</section>
+
+	<section aria-labelledby="h-trailer">
+		<div class="wrap">
+			<div class="trailer">
+				<div>
+					<h2 id="h-trailer" data-i18n="trailer_h">Watch the trailer</h2>
+					<p data-i18n="trailer_p">A short look at the game. The clip has no sound.</p>
+				</div>
+				<video controls playsinline muted preload="none" poster="assets/trailer-poster.webp" width="540" height="960" aria-labelledby="h-trailer">
+					<source src="assets/trailer.mp4" type="video/mp4">
+				</video>
+			</div>
+		</div>
+	</section>
+
+	<section class="final" aria-labelledby="h-final">
+		<div class="wrap">
+			<img id="feature" src="assets/feature/en.webp" width="1024" height="500" loading="lazy" decoding="async" alt="Flagopia wordmark with the mascot Tombi, three flags and a broken chain." data-i18n-alt="alt_feature">
+			<h2 id="h-final" data-i18n="cta_h">Learn the world&#x27;s flags</h2>
+			<div class="cta-row">
+				<a class="btn" href="https://apps.apple.com/app/id6840656151" rel="noopener">
+					<small data-i18n="cta_small">Free for iPhone and iPad</small>
+					<strong data-i18n="cta_big">Get it on the App Store</strong>
+				</a>
+				<span class="pill" data-i18n="soon">Google Play: coming soon</span>
+			</div>
+		</div>
+	</section>
+</main>
+
+<footer>
+	<div class="wrap">
+		<nav aria-label="Flagopia">
+			<a href="flagopia/privacy/" data-i18n="privacy">Privacy Policy</a>
+			<a href="mailto:ugurca.digital@gmail.com"><span data-i18n="contact">Contact</span>: ugurca.digital@gmail.com</a>
+		</nav>
+		<p>&copy; 2026 Flagopia</p>
+		<p class="tm" data-i18n="tm">App Store, iPhone and iPad are trademarks of Apple Inc. Google Play is a trademark of Google LLC.</p>
+	</div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var T={"en":{"cta_small":"Free for iPhone and iPad","cta_big":"Get it on the App Store","soon":"Google Play: coming soon","shots_h":"A look inside the game","feat_h":"What you do in Flagopia","f1t":"20 game modes","f1d":"From Classic, Blitz, and Survival to Spot the Fake, Mystery Flag, Capitals, Memory, and Puzzle.","f2t":"Map games","f2d":"Find on the Map, Silhouette, and Neighbours.","f3t":"World Tour","f3d":"97 levels across 5 continents and a world finale, with boss battles along the way.","f4t":"Something new every day","f4d":"Daily Challenge, Boss of the Day, and Secret Country, a puzzle with one country and six guesses.","f5t":"Weekly leaderboard","f5d":"Climb the weekly leaderboard in Flagopia's own ranked flag run.","f6t":"Your Atlas","f6d":"Every flag you learn fills in your Atlas, where each country has its own sheet with its capital, population, currency, neighbors, and a small map.","f7t":"Head to Head","f7d":"Share one device with a friend and see who answers faster.","f8t":"Dress up Tombi","f8d":"Earn stars, coins, and achievements, and dress Tombi in hats, glasses, and capes.","facts_h":"Good to know","fact1":"Almost 250 flags: 198 countries plus territories","fact2":"Free, with no in-app purchases","fact3":"No account or sign-up is needed","fact4":"An internet connection is required to play","fact5":"Available in 8 languages","trailer_h":"Watch the trailer","trailer_p":"A short look at the game. The clip has no sound.","cta_h":"Learn the world's flags","privacy":"Privacy Policy","contact":"Contact","mascot":"Tombi, the little globe explorer","tm":"App Store, iPhone and iPad are trademarks of Apple Inc. Google Play is a trademark of Google LLC.","lang_label":"Language","title":"Flagopia: World Flag Quiz","desc":"Guess flags, find countries on the map, and beat cartoon bosses in 20 game modes","tagline":"Flag fun for everyone","alts":["Classic quiz: Kenya's flag with four country names, the right answer in green and a combo of four.","Home screen: chains break off the game mode cards as new modes unlock.","Find on the Map: Italy is highlighted on a map of Europe after a bullseye tap.","Boss battle: a right answer about Norway's flag hits the mountain boss.","World Tour map: a path of levels with stars leading to a boss.","Memory mode: flag cards matched with country names on a grid of cards.","Atlas: collection sets, continent filters and a grid of flags of the Americas.","World Cup weekly board with ranked players and the player's own row highlighted."],"alt_feature":"Flagopia wordmark with the mascot Tombi, three flags and a broken chain."},"tr":{"cta_small":"iPhone ve iPad için ücretsiz","cta_big":"App Store'dan indir","soon":"Google Play: yakında","shots_h":"Oyundan görüntüler","feat_h":"Oyunda neler var?","f1t":"20 oyun modu","f1d":"Klasik, Ters Köşe, Yıldırım, Hayatta Kal, Eksik Renk, Aykırı Bayrak, Başkentler, Hafıza, Yapboz ve diğerleri.","f2t":"Harita oyunları","f2d":"Haritada Bul: ülkenin haritadaki yerine dokun. Silüet ve Komşular da seni bekliyor.","f3t":"Dünya Turu","f3d":"Kıta kıta ilerlediğin 97 seviye, toplanacak yıldızlar ve patron savaşları.","f4t":"Her gün yeni bir şey","f4d":"Her güne özel Günlük Yarışma, Günün Patronu ve Gizli Ülke bulmacası.","f5t":"Haftalık sıralama","f5d":"Haftalık sıralamalı mod: oyunun kendi sıralaması her hafta baştan başlar.","f6t":"Atlas","f6d":"Öğrendiğin her bayrak Atlas'a eklenir; ülke sayfalarında başkenti, nüfusu, para birimini ve komşularını görürsün.","f7t":"Kafa Kafaya","f7d":"Aynı cihazda iki kişi yarışır, hızlı cevap veren kazanır.","f8t":"Tombi'yi giydir","f8d":"Kazandığın altınlarla sandık aç; Tombi için şapka, gözlük ve pelerin al.","facts_h":"Bilmen gerekenler","fact1":"198 ülke ve pek çok bölgeyle birlikte 250'ye yakın bayrak","fact2":"Ücretsiz; uygulama içi satın alma yok","fact3":"Hesap açmana gerek yok","fact4":"Oynamak için internet bağlantısı gerekir","fact5":"8 dilde oynanabilir","trailer_h":"Tanıtım videosunu izle","trailer_p":"Oyuna kısa bir bakış. Videoda ses yoktur.","cta_h":"Dünyanın bayraklarını öğren","privacy":"Gizlilik Politikası","contact":"İletişim","mascot":"Küçük kâşif Tombi","tm":"App Store, iPhone ve iPad, Apple Inc. şirketinin; Google Play, Google LLC şirketinin ticari markasıdır.","lang_label":"Dil","title":"Flagopia: Bayrak Tahmin Oyunu","desc":"Bayrakları tahmin et, haritada bul, patronları yen. Dünyayı oynayarak öğren!","tagline":"Herkes için bayrak eğlencesi","alts":["Klasik bilgi yarışması: Kenya bayrağı, dört ülke adı, doğru cevap yeşil ve dörtlü seri.","Ana ekran: yeni modlar açılırken oyun modu kartlarındaki zincirler kırılıyor.","Haritada Bul: tam isabetten sonra İtalya, Avrupa haritasında parlıyor.","Patron savaşı: Norveç bayrağına verilen doğru cevap dağ patronuna vuruyor.","Dünya Turu haritası: yıldızlı bölümler bir patrona uzanıyor.","Hafıza modu: bayrak kartları ülke adlarıyla eşleştiriliyor.","Atlas: koleksiyon setleri, kıta filtreleri ve Amerika kıtası bayrakları.","Dünya Kupası haftalık sıralaması; oyuncunun kendi satırı vurgulanmış."],"alt_feature":"Flagopia yazısı, maskot Tombi, üç bayrak ve kırılmış bir zincir."},"de":{"cta_small":"Kostenlos für iPhone und iPad","cta_big":"Im App Store laden","soon":"Google Play: demnächst","shots_h":"Ein Blick ins Spiel","feat_h":"Das erwartet dich","f1t":"20 Spielmodi","f1d":"Klassisch, Umgekehrt, Blitz und Überleben: Flaggen erkennen, mal in Ruhe, mal gegen die Uhr. Dazu Puzzle, Buchstabieren und Flaggenpaare zum Aufdecken.","f2t":"Spiele mit der Landkarte","f2d":"Kartensuche, Umriss und Nachbarn: Länder auf der Landkarte finden und an ihrer Form erkennen.","f3t":"Weltreise","f3d":"97 Level, Kontinent für Kontinent, mit Bosskämpfen gegen Brummelberg, Donnerwölkchen und weitere Bosse.","f4t":"Jeden Tag etwas Neues","f4d":"Tagesquiz, Geheimes Land und Boss des Tages: jeden Tag andere Aufgaben.","f5t":"Wochenrangliste","f5d":"Flagopias eigener Ranglisten-Modus, bei dem jede Woche eine Saison beginnt.","f6t":"Dein Atlas","f6d":"Jede Flagge, die du gelernt hast, landet in deinem Atlas – mit Hauptstadt, Einwohnerzahl, Währung und Nachbarländern.","f7t":"Duell","f7d":"Zu zweit an einem Gerät, die schnellere Antwort gewinnt.","f8t":"Tombi einkleiden","f8d":"Unterwegs sammelst du Sterne, Sticker und Erfolge, und Tombi bekommt Hüte, Brillen und Umhänge.","facts_h":"Gut zu wissen","fact1":"Fast 250 Flaggen","fact2":"Kostenlos, ohne In-App-Käufe","fact3":"Ein Konto ist nicht nötig","fact4":"Zum Spielen brauchst du eine Internetverbindung","fact5":"In 8 Sprachen","trailer_h":"Trailer ansehen","trailer_p":"Ein kurzer Blick ins Spiel. Das Video hat keinen Ton.","cta_h":"Lerne die Flaggen der Welt","privacy":"Datenschutzerklärung","contact":"Kontakt","mascot":"Tombi, dein kleiner Entdecker","tm":"App Store, iPhone und iPad sind Marken von Apple Inc. Google Play ist eine Marke von Google LLC.","lang_label":"Sprache","title":"Flagopia: Flaggen & Länder","desc":"Flaggen raten, Länder auf der Karte finden, Bosse besiegen. Ein Quiz für alle.","tagline":"Flaggenspaß für alle","alts":["Klassisches Quiz: die Flagge Kenias mit vier Ländern, die richtige Antwort in Grün und eine Viererserie.","Startbildschirm: Ketten springen von den Karten der Spielmodi ab.","Kartensuche: Italien leuchtet nach einem Volltreffer auf der Europakarte.","Bosskampf: eine richtige Antwort zur Flagge Norwegens trifft den Berg-Boss.","Karte der Weltreise: ein Pfad aus Leveln mit Sternen bis zu einem Boss.","Memory-Modus: Flaggenkarten werden mit Ländernamen gepaart.","Atlas: Sammlungen, Kontinentfilter und Flaggen Amerikas.","Wochenrangliste des Weltcups mit der hervorgehobenen Zeile des Spielers."],"alt_feature":"Flagopia-Schriftzug mit Maskottchen Tombi, drei Flaggen und einer gesprengten Kette."},"es":{"cta_small":"Gratis para iPhone y iPad","cta_big":"Descárgalo en el App Store","soon":"Google Play: próximamente","shots_h":"Así es el juego","feat_h":"Qué puedes hacer en Flagopia","f1t":"20 modos de juego","f1d":"Clásico, Al revés, Relámpago, Supervivencia, Bandera misteriosa, Descubre la falsa, Capitales, Letra a letra, Memoria, Rompecabezas y muchos más.","f2t":"Juegos con el mapa","f2d":"Pon a prueba tu orientación con Busca en el mapa, Silueta y Vecinos.","f3t":"Vuelta al Mundo","f3d":"Continente a continente: 97 niveles, estrellas por conseguir y un jefe simpático al final de cada capítulo.","f4t":"Algo nuevo cada día","f4d":"Vuelve cada día con el Reto diario, el País secreto, el Jefe del día, las Misiones diarias y la Ruleta de la suerte.","f5t":"Clasificación semanal","f5d":"Sube puestos en la clasificación semanal propia de Flagopia.","f6t":"Tu Atlas","f6d":"Cada bandera que aprendes se guarda en tu Atlas, con la ficha del país: capital, población, moneda, vecinos y un pequeño mapa para situarlo.","f7t":"Cara a cara","f7d":"Reta a alguien: dos jugadores en un mismo dispositivo.","f8t":"Viste a Tombi","f8d":"Gana monedas del juego para abrir cofres y vestir a Tombi con sombreros, gafas y capas.","facts_h":"Para que lo tengas claro","fact1":"Casi 250 banderas: 198 países y, además, decenas de territorios","fact2":"Gratis, sin compras dentro de la aplicación","fact3":"No hace falta crear una cuenta","fact4":"Se necesita conexión a internet para jugar","fact5":"Disponible en 8 idiomas","trailer_h":"Mira el tráiler","trailer_p":"Un vistazo rápido al juego. El vídeo no tiene sonido.","cta_h":"Aprende las banderas del mundo","privacy":"Política de privacidad","contact":"Contacto","mascot":"Tombi, un pequeño globo terráqueo explorador","tm":"App Store, iPhone y iPad son marcas comerciales de Apple Inc. Google Play es una marca comercial de Google LLC.","lang_label":"Idioma","title":"Flagopia: banderas del mundo","desc":"Adivina banderas, capitales y países en 20 modos de juego. ¡Aprende jugando!","tagline":"Banderas y diversión para todos","alts":["Modo clásico: la bandera de Kenia con cuatro países, la respuesta correcta en verde y un combo de cuatro.","Pantalla de inicio: las cadenas se rompen en las tarjetas de los modos de juego.","Busca en el mapa: Italia resaltada en el mapa de Europa tras un toque en el blanco.","Batalla contra un jefe: una respuesta correcta sobre la bandera de Noruega golpea al jefe.","Mapa de la Vuelta al Mundo: un camino de niveles con estrellas hasta un jefe.","Modo memoria: cartas de banderas emparejadas con nombres de países.","Atlas: colecciones, filtros por continente y banderas de América.","Tabla semanal de la Copa Mundial con la fila del jugador resaltada."],"alt_feature":"Logotipo de Flagopia con la mascota Tombi, tres banderas y una cadena rota."},"fr":{"cta_small":"Gratuit pour iPhone et iPad","cta_big":"Télécharger sur l'App Store","soon":"Google Play : bientôt disponible","shots_h":"Un aperçu du jeu","feat_h":"Ce que tu fais dans le jeu","f1t":"20 modes de jeu","f1d":"Classique, Inversé, Éclair, Survie, Drapeau mystère, Chasse au faux, L'intrus, Couleur manquante, Chasse aux indices…","f2t":"Joue avec la carte","f2d":"Trouve sur la carte, Silhouette et Voisins.","f3t":"Tour du monde","f3d":"Continent après continent : près de 100 niveaux, avec un boss farfelu à battre à la fin de chaque chapitre.","f4t":"Du nouveau chaque jour","f4d":"Reviens chaque jour pour le Défi du jour, le Boss du jour, le Pays mystère et la Roue de la chance.","f5t":"Classement de la semaine","f5d":"Grimpe dans le classement de la semaine, le mode classé de Flagopia.","f6t":"Ton Atlas","f6d":"Chaque drapeau appris rejoint ton Atlas, avec la fiche du pays : capitale, population, monnaie, voisins et une petite carte pour le situer.","f7t":"Face à face","f7d":"Défie un proche sur le même appareil.","f8t":"Habille Tombi","f8d":"Avec les pièces gagnées en jouant, tu habilles Tombi : chapeaux, lunettes et capes.","facts_h":"Bon à savoir","fact1":"Près de 250 drapeaux : 198 pays et de nombreux territoires","fact2":"Gratuit, sans aucun achat intégré","fact3":"Aucun compte à créer","fact4":"Une connexion internet est nécessaire pour jouer","fact5":"Disponible en 8 langues","trailer_h":"Regarde la bande-annonce","trailer_p":"Un court aperçu du jeu. La vidéo n'a pas de son.","cta_h":"Apprends les drapeaux du monde","privacy":"Politique de confidentialité","contact":"Contact","mascot":"Tombi, le petit globe explorateur","tm":"App Store, iPhone et iPad sont des marques d'Apple Inc. Google Play est une marque de Google LLC.","lang_label":"Langue","title":"Flagopia : quiz des drapeaux","desc":"Quiz, cartes et boss : apprends les drapeaux du monde en t'amusant.","tagline":"Le plaisir des drapeaux pour tous","alts":["Mode classique : le drapeau du Kenya, quatre pays, la bonne réponse en vert et un combo de quatre.","Écran d'accueil : les chaînes se brisent sur les cartes des modes de jeu.","Trouve sur la carte : l'Italie s'illumine sur la carte de l'Europe, en plein dans le mille.","Combat de boss : une bonne réponse sur le drapeau de la Norvège touche le boss.","Carte du Tour du monde : un chemin de niveaux étoilés jusqu'à un boss.","Mode mémoire : des cartes de drapeaux associées aux noms des pays.","Atlas : des collections, des filtres par continent et les drapeaux des Amériques.","Classement hebdomadaire de la Coupe du monde, la ligne du joueur mise en avant."],"alt_feature":"Logo Flagopia avec la mascotte Tombi, trois drapeaux et une chaîne brisée."},"id":{"cta_small":"Gratis untuk iPhone dan iPad","cta_big":"Unduh di App Store","soon":"Google Play: segera hadir","shots_h":"Intip permainannya","feat_h":"Yang bisa kamu lakukan di Flagopia","f1t":"20 mode permainan","f1d":"Tebak negara dari benderanya di Klasik, kejar waktu 60 detik di Kilat, atau jaga 3 nyawamu di Bertahan. Coba juga Bendera Misteri, Tebak yang Asli, Ibu Kota, Memori, dan Puzzle.","f2t":"Permainan peta","f2d":"Kenali letak dan bentuk negara di Cari di Peta, Siluet, dan Tetangga.","f3t":"Tur Dunia","f3d":"Jelajahi benua demi benua: 97 level, 291 bintang, dan bos-bos lucu seperti Puncak Cemberut dan Bulan Ngantuk.","f4t":"Tantangan baru setiap hari","f4d":"Mainkan Tantangan Harian, Bos Hari Ini, dan Negara Rahasia setiap hari, lalu jaga runtunanmu.","f5t":"Peringkat mingguan","f5d":"Kejar skor di mode peringkat mingguan khas Flagopia dengan papan peringkat online.","f6t":"Atlas","f6d":"Setiap bendera yang kamu kuasai mengisi Atlas, lengkap dengan ibu kota, jumlah penduduk, mata uang, dan negara tetangganya.","f7t":"Satu Lawan Satu","f7d":"Ajak teman bermain: 2 pemain di 1 perangkat.","f8t":"Dandani Tombi","f8d":"Dandani Tombi dengan topi, kacamata, serta jubah memakai koin yang kamu kumpulkan dari bermain.","facts_h":"Hal yang perlu diketahui","fact1":"Hampir 250 bendera dari 198 negara dan berbagai wilayah","fact2":"Gratis, tanpa pembelian dalam aplikasi","fact3":"Kamu tidak perlu membuat akun","fact4":"Permainan ini memerlukan koneksi internet","fact5":"Tersedia dalam 8 bahasa","trailer_h":"Tonton trailernya","trailer_p":"Sekilas tentang permainannya. Video ini tanpa suara.","cta_h":"Pelajari bendera dunia","privacy":"Kebijakan Privasi","contact":"Kontak","mascot":"Tombi, si penjelajah kecil berbentuk bola dunia","tm":"App Store, iPhone, dan iPad adalah merek dagang Apple Inc. Google Play adalah merek dagang Google LLC.","lang_label":"Bahasa","title":"Flagopia: Kuis Bendera Dunia","desc":"Tebak bendera, cari negara di peta, kalahkan bos, dan mainkan 20 mode seru.","tagline":"Kuis bendera seru untuk semua","alts":["Kuis klasik: bendera Kenya dengan empat nama negara, jawaban benar berwarna hijau dan kombo x4.","Layar beranda: rantai putus dari kartu mode permainan saat mode baru terbuka.","Cari di Peta: Italia menyala di peta Eropa setelah ketukan tepat sasaran.","Pertarungan bos: jawaban benar tentang bendera Norwegia mengenai bos gunung.","Peta Tur Dunia: jalur level berbintang menuju bos.","Mode memori: kartu bendera dicocokkan dengan nama negara.","Atlas: set koleksi, filter benua, dan bendera Amerika.","Papan mingguan Piala Dunia dengan baris pemain yang disorot."],"alt_feature":"Tulisan Flagopia dengan maskot Tombi, tiga bendera, dan rantai yang putus."},"it":{"cta_small":"Gratis per iPhone e iPad","cta_big":"Scarica dall'App Store","soon":"Google Play: in arrivo","shots_h":"Uno sguardo al gioco","feat_h":"Cosa fai nel gioco","f1t":"20 modalità","f1d":"Classico, Al contrario, Blitz, Sopravvivenza, Caccia al falso, Bandiera mistero, L'intruso, Capitali, Memory, Puzzle e altre ancora.","f2t":"Giochi con la mappa","f2d":"Metti alla prova il tuo senso dell'orientamento con Trova sulla mappa, Sagoma e Vicini.","f3t":"Giro del mondo","f3d":"97 livelli di continente in continente, stelle da conquistare e boss simpatici come Monte Brontolo e Nuvola Tuona.","f4t":"Ogni giorno qualcosa di nuovo","f4d":"Torna ogni giorno per la Sfida del giorno, il Boss del giorno e il Paese segreto, da scovare in 6 tentativi.","f5t":"Classifica settimanale","f5d":"Sali in classifica nella modalità competitiva settimanale, una partita senza fine in cui conta ogni risposta.","f6t":"Il tuo Atlante","f6d":"Ogni bandiera che impari finisce nel tuo Atlante, con la scheda del Paese: capitale, abitanti, valuta, posizione sulla mappa e vicini.","f7t":"Testa a testa","f7d":"Sfida un amico: 2 giocatori, 1 dispositivo, vince il più veloce.","f8t":"Vesti Tombi","f8d":"Tombi è la mascotte giramondo che puoi vestire con cappelli, occhiali e mantelli.","facts_h":"In breve","fact1":"Quasi 250 bandiere: 198 Paesi più i territori","fact2":"Gratis, senza acquisti in-app","fact3":"Non serve nessun account","fact4":"Per giocare serve una connessione a internet","fact5":"Disponibile in 8 lingue","trailer_h":"Guarda il trailer","trailer_p":"Un breve sguardo al gioco. Il video è senza audio.","cta_h":"Impara le bandiere del mondo","privacy":"Informativa sulla privacy","contact":"Contatti","mascot":"Tombi, la mascotte giramondo","tm":"App Store, iPhone e iPad sono marchi di Apple Inc. Google Play è un marchio di Google LLC.","lang_label":"Lingua","title":"Flagopia: quiz sulle bandiere","desc":"Indovina le bandiere, trova i Paesi sulla mappa e sfida i boss in 20 modalità.","tagline":"Bandiere e divertimento per tutti","alts":["Quiz classico: la bandiera del Kenya con quattro Paesi, la risposta giusta in verde e una combo di quattro.","Schermata iniziale: le catene si spezzano sulle carte delle modalità di gioco.","Trova sulla mappa: l'Italia illuminata sulla mappa d'Europa dopo un centro perfetto.","Battaglia con il boss: una risposta giusta sulla bandiera della Norvegia colpisce il boss.","Mappa del Giro del mondo: un percorso di livelli con stelle fino a un boss.","Memory: carte delle bandiere abbinate ai nomi dei Paesi.","Atlante: collezioni, filtri per continente e bandiere delle Americhe.","Classifica settimanale della Coppa del Mondo con la riga del giocatore evidenziata."],"alt_feature":"Logo Flagopia con la mascotte Tombi, tre bandiere e una catena spezzata."},"pt":{"cta_small":"Grátis para iPhone e iPad","cta_big":"Baixar na App Store","soon":"Google Play: em breve","shots_h":"Veja o jogo por dentro","feat_h":"O que você faz no jogo","f1t":"20 modos de jogo","f1d":"Adivinhe o país pela bandeira no Clássico, corra contra o relógio no Relâmpago e tente resistir com 3 vidas no modo Sobrevivência. Relaxe com Memória, Quebra-Cabeça e Letra por Letra.","f2t":"Jogos com o mapa","f2d":"Explore o mapa em Ache no Mapa, Silhueta e Vizinhos.","f3t":"Volta ao Mundo","f3d":"Viaje pelos continentes: 97 fases, estrelas para conquistar e chefões divertidos pelo caminho.","f4t":"Novidade todo dia","f4d":"Volte todo dia para o Desafio Diário, o País Secreto e o Chefão do Dia.","f5t":"Ranking semanal","f5d":"Dispute o ranking semanal no modo de partida sem fim.","f6t":"Seu Atlas","f6d":"Cada bandeira que você aprende se acende no Atlas, com capital, população, moeda, um mapinha e os vizinhos do país.","f7t":"Cara a Cara","f7d":"Desafie alguém: 2 jogadores no mesmo aparelho.","f8t":"Vista o Tombi","f8d":"Com as moedas que ganha jogando, você abre baús e veste Tombi com chapéus, óculos e capas.","facts_h":"Bom saber","fact1":"Quase 250 bandeiras, de 198 países e dezenas de territórios","fact2":"Grátis, sem compras no aplicativo","fact3":"Não é preciso criar conta nem fazer cadastro","fact4":"É preciso estar conectado à internet para jogar","fact5":"Disponível em 8 idiomas","trailer_h":"Assista ao trailer","trailer_p":"Uma olhada rápida no jogo. O vídeo não tem som.","cta_h":"Aprenda as bandeiras do mundo","privacy":"Política de Privacidade","contact":"Contato","mascot":"Tombi, o pequeno globo explorador","tm":"App Store, iPhone e iPad são marcas comerciais da Apple Inc. Google Play é uma marca comercial da Google LLC.","lang_label":"Idioma","title":"Flagopia: Quiz de Bandeiras","desc":"Adivinhe bandeiras, capitais e países em 20 modos e viaje pelo mundo com Tombi.","tagline":"Bandeiras e diversão para todos","alts":["Modo clássico: a bandeira do Quênia com quatro países, a resposta certa em verde e um combo de quatro.","Tela inicial: as correntes se quebram nos cartões dos modos de jogo.","Ache no Mapa: a Itália destacada no mapa da Europa depois de um toque na mosca.","Batalha contra um chefão: uma resposta certa sobre a bandeira da Noruega atinge o chefão.","Mapa da Volta ao Mundo: um caminho de fases com estrelas até um chefão.","Modo memória: cartas de bandeiras combinadas com nomes de países.","Atlas: coleções, filtros por continente e bandeiras das Américas.","Ranking semanal da Copa do Mundo com a linha do jogador destacada."],"alt_feature":"Logotipo Flagopia com o mascote Tombi, três bandeiras e uma corrente quebrada."}};
+var SHOTS=["01_guess", "02_chains", "03_map", "04_boss", "05_tour", "06_memory", "07_atlas", "08_board"];
+var HTMLLANG={pt:"pt-BR"};
+function pick(){
+	var q=null;
+	try{q=new URLSearchParams(location.search).get("lang");}catch(e){}
+	if(q){q=q.toLowerCase().slice(0,2);if(T[q])return q;}
+	var n=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"en"];
+	for(var i=0;i<n.length;i++){
+		var c=String(n[i]).toLowerCase().slice(0,2);
+		if(c==="in")c="id";
+		if(T[c])return c;
+	}
+	return "en";
+}
+function meta(sel,val){var m=document.querySelector(sel);if(m)m.setAttribute("content",val);}
+function apply(l){
+	var t=T[l];if(!t)return;
+	document.documentElement.lang=HTMLLANG[l]||l;
+	document.title=t.title;
+	meta('meta[name="description"]',t.desc);
+	meta('meta[property="og:title"]',t.title);
+	meta('meta[property="og:description"]',t.desc);
+	meta('meta[property="og:image:alt"]',t.alt_feature);
+	meta('meta[name="twitter:title"]',t.title);
+	meta('meta[name="twitter:description"]',t.desc);
+	var i,e,els=document.querySelectorAll("[data-i18n]");
+	for(i=0;i<els.length;i++){e=els[i];if(t[e.getAttribute("data-i18n")]!=null)e.textContent=t[e.getAttribute("data-i18n")];}
+	els=document.querySelectorAll("[data-i18n-alt]");
+	for(i=0;i<els.length;i++){e=els[i];e.alt=t[e.getAttribute("data-i18n-alt")];}
+	els=document.querySelectorAll("[data-i18n-label]");
+	for(i=0;i<els.length;i++){e=els[i];e.setAttribute("aria-label",t[e.getAttribute("data-i18n-label")]);}
+	els=document.querySelectorAll("#shots img");
+	for(i=0;i<els.length;i++){
+		var src="assets/shots/"+l+"/"+SHOTS[i]+".webp";
+		if(els[i].getAttribute("src")!==src)els[i].setAttribute("src",src);
+		els[i].alt=t.alts[i];
+	}
+	e=document.getElementById("feature");
+	if(e&&e.getAttribute("src")!=="assets/feature/"+l+".webp")e.setAttribute("src","assets/feature/"+l+".webp");
+	els=document.querySelectorAll(".langs a");
+	for(i=0;i<els.length;i++){
+		if(els[i].getAttribute("data-lang")===l)els[i].setAttribute("aria-current","true");
+		else els[i].removeAttribute("aria-current");
+	}
+}
+var cur=pick();
+if(cur!=="en")apply(cur);
+var shots=document.getElementById("shots");
+function tabstop(){
+	if(!shots)return;
+	if(shots.scrollWidth>shots.clientWidth+1)shots.setAttribute("tabindex","0");
+	else shots.removeAttribute("tabindex");
+}
+tabstop();
+window.addEventListener("resize",tabstop);
+var links=document.querySelectorAll(".langs a");
+for(var k=0;k<links.length;k++){
+	links[k].addEventListener("click",function(ev){
+		if(ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey||ev.button)return;
+		var l=this.getAttribute("data-lang");
+		if(!T[l])return;
+		ev.preventDefault();
+		apply(l);
+		try{history.replaceState(null,"","?lang="+l);}catch(e){}
+	});
+}
+})();
+</script>
 </body>
 </html>
